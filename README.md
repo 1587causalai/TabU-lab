@@ -56,8 +56,11 @@ rounds also completed one such update, using augmented FP32 QR for two ridge
 fits that failed with Cholesky. A separate four-table trial completed one
 shared FP32 update on classification and regression.
 
-Held-out comparisons will test whether the correction improves decoded
-predictions. Scaling tests will measure cost as tables grow.
+[V11.6.0](experiments/v11.6.0/README.md) adds a runnable Algorithm A prototype
+with a query-local ridge correction and a synthetic CPU suite for classification
+and regression. The s80 milestone showed early gains over s40 on small panels
+and trailed full Kumo in a matched real-table comparison. Broader comparisons
+and scaling tests remain open.
 
 ## Participate
 
