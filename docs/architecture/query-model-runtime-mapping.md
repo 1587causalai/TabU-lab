@@ -123,7 +123,7 @@ response        = z = W c
   `legacy_free / local_unissued`；它们不继承给 `0.2.0`。新 anchored 合同首批只关闭
   阶梯 1–2；阶梯 3–6 重置为 `not_run`，待重新预训练与真实任务评估。
 - 运行入口为 `scripts/run_tabur_evaluation_ladder.py`；`--device cpu|mps|cuda|auto` 会绑定
-  到同一份协议。`dgx2` CUDA 环境已确认可用，但长跑须避开当前正在运行的 SGLang 服务。
+  到同一份协议。`gpu-node-2` CUDA 环境已确认可用，但长跑须避开当前正在运行的 SGLang 服务。
 
 ## 9. TabUR 0.2 对称 readout（2026-08-31）
 

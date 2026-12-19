@@ -107,7 +107,7 @@ def main() -> None:
         for field, expected in PAGES.get(page_ref, {}).items():
             if expected not in html:
                 fail(f"missing or unexpected {field} in {page_ref}")
-        if any(token in html for token in ("file://", "/Users/", "/home/cms/", "localhost:")):
+        if any(token in html for token in ("file://", "/Users/", "/home/", "localhost:")):
             fail(f"local-only path leaked into {page_ref}")
 
         parser = SiteParser()

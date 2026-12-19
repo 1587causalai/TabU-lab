@@ -28,9 +28,9 @@ Git 只归档复用所需的协议、脚本、摘要与冻结索引。文中部�
 | --- | --- | --- |
 | Nano 单表 | 每表 r0/r1/r2 三次独立训练，每次 16,384 步 | `16,384 × 3` 是重复预算，不是同一模型连续训练 49,152 步；各机完成性读终态 |
 | Nano 五表联合 | 一个共享模型；每重复 81,920 总步，即每表 16,384 次 | r0/r1 完成；r2 后来因转入 old120 保存停止，不把原三重复计划当三次完成 |
-| dgx2 old120 | 标准 Small 从头；120 × 8,192 = 983,040 正常步 | 没有 Nano 权重初始化；后续 replay 延续其状态 |
-| dustinstudio old120 | Nano 从 joint5.r1 权重初始化，初始重置优化器；先每表 1,024 次，完成后接续新增 8,192 次 | old120 正常累计上限 1,105,920；更早五表历史单列 |
-| gongqian-mini old120 | Nano 权重扩深为 Small-H4；新任务每表 8,192 次正常更新 | 新任务从 0 计数，父系曝光另列；不是标准 Small，也不是严格续跑 |
+| gpu-node-2 old120 | 标准 Small 从头；120 × 8,192 = 983,040 正常步 | 没有 Nano 权重初始化；后续 replay 延续其状态 |
+| cpu-eval-node-2 old120 | Nano 从 joint5.r1 权重初始化，初始重置优化器；先每表 1,024 次，完成后接续新增 8,192 次 | old120 正常累计上限 1,105,920；更早五表历史单列 |
+| control-node-mini old120 | Nano 权重扩深为 Small-H4；新任务每表 8,192 次正常更新 | 新任务从 0 计数，父系曝光另列；不是标准 Small，也不是严格续跑 |
 | 三路 replay-v2 | 保留各自正常预算，在剩余完整轮增加有界加训 | 记录 normal、extra、actual 三套计数和各自继承量 |
 
 谱系证据：[单表](../../experiments/local/v54-nano-fit-20260921/README.md)、[五表](../../experiments/local/v54-nano-joint5-20260921/README.md)、[Small old120](../../experiments/local/v54-small-old120-20260922/README.md)、[Nano old120](../../experiments/local/v54-nano-old120-20260922/README.md)、[Nano 延长](../../experiments/local/v54-nano-old120-extend8192-20260922/README.md)、[Small-H4 初始化](../../experiments/local/v54-small-warm-old120-20260922/README.md)。这些目录的早期调度文字保留其历史含义，不能覆盖后来的迁移决定。
@@ -46,7 +46,7 @@ Git 只归档复用所需的协议、脚本、摘要与冻结索引。文中部�
 
 这些配置 width=128、FFN=256、slots=256。标准 Small 同时改变 heads，不能因张量形状可复制就假定计算函数不变。用户选择的 Small-H4 保留 4 heads，新增一层 backbone 和三层 Unit；复制 Nano 的 61 个 state entries，新增 55 个，将新增模块的 12 个 out/FF 残差出口张量清零，其余新增权重按 seed 初始化。Nano-Dynamics4x 则将原两层动态计算按 `[0,1,0,1,0,1,0,1]` 复制为四份独立可训练权重，编码与读出仍各一份，不对新增残差清零或缩放；它不承诺函数保持，效果须读独立实验回执。
 
-父权重使用 dustinstudio 当时已落盘的 **old120 138,240 步**检查点，冻结文件与 SHA；不能在复制过程中反复读取仍在变化的 `latest` 指针。转换后使用 weights-only 初始化，**AdamW、RNG、训练游标重新开始**。初始三类 episode 输出差为 0；完整 120 表初始固定 Query 比较中，63 张离散目标表 accuracy 一致，数值最大 R² 差约 `9.06e-7`、NMSE 差约 `8.22e-7`。这支持该检查点的起点行为得到保留，不证明以后训练轨迹相同、每步更快或最终更优。
+父权重使用 cpu-eval-node-2 当时已落盘的 **old120 138,240 步**检查点，冻结文件与 SHA；不能在复制过程中反复读取仍在变化的 `latest` 指针。转换后使用 weights-only 初始化，**AdamW、RNG、训练游标重新开始**。初始三类 episode 输出差为 0；完整 120 表初始固定 Query 比较中，63 张离散目标表 accuracy 一致，数值最大 R² 差约 `9.06e-7`、NMSE 差约 `8.22e-7`。这支持该检查点的起点行为得到保留，不证明以后训练轨迹相同、每步更快或最终更优。
 
 可复核：转换回执（`conversion-small-h4.json`）、初始状态（`initial-checkpoint-readback.json`）、完整初始 Query 比较（`initial-fixed-query-comparison.json`）。起点已有能力不得记作新任务的训练收益。
 
@@ -72,14 +72,14 @@ Small-H4 展示了一条值得持续发展的路线：**先把较小模型训练
 
 | SSH 入口 | 既有训练环境 | 这批 TabU 的精度 |
 | --- | --- | --- |
-| `dgx2` | 用户 cms；launcher 绑定的 GPU 容器 | CUDA / FP64 |
-| `deepthought` | 用户 windb；`/home/windb/tabu-cuda/venv` | CUDA / FP64 |
-| `dustinstudio` | 该用户下 `~/.wehub/envs/train-torch213-py312-mps-20260920` | MPS / FP32 |
-| `gongqian-mini` | 同名固定环境，相对该机用户 home | MPS / FP32 |
+| `gpu-node-2` | 用户 cms；launcher 绑定的 GPU 容器 | CUDA / FP64 |
+| `gpu-validation-node` | 用户 windb；`/home/windb/tabu-cuda/venv` | CUDA / FP64 |
+| `cpu-eval-node-2` | 该用户下 `~/.wehub/envs/train-torch213-py312-mps-20260920` | MPS / FP32 |
+| `control-node-mini` | 同名固定环境，相对该机用户 home | MPS / FP32 |
 | `zichao-mini` | 同名固定环境，相对该机用户 home | MPS / FP32 |
-| `jarvis` | `/home/dustin/tabu-cuda/venv-jarvis`；launcher 尚未绑定，使用已记录的主机本地 Python | CUDA / FP64 |
+| `assistant-node` | `/home/dustin/tabu-cuda/venv-assistant-node`；launcher 尚未绑定，使用已记录的主机本地 Python | CUDA / FP64 |
 
-主机事实源为工作区 `team/machines.md`；运行时事实源为 `team/runtime-environments.md`，位于 `/Users/cms/.openclaw/workspace/`。正式复现沿用对应回执的固定环境；前五台既有任务使用固定 profile，jarvis 尚无 launcher 绑定，须显式使用 `/home/dustin/tabu-cuda/venv-jarvis/bin/python`：
+主机事实源为工作区 `team/machines.md`；运行时事实源为 `team/runtime-environments.md`，位于 `<workspace>/`。正式复现沿用对应回执的固定环境；前五台既有任务使用固定 profile，assistant-node 尚无 launcher 绑定，须显式使用 `/home/dustin/tabu-cuda/venv-assistant-node/bin/python`：
 
 ```bash
 # 在目标主机查看本批固定环境；不是启动训练。
@@ -90,7 +90,7 @@ Small-H4 展示了一条值得持续发展的路线：**先把较小模型训练
 
 MPS 已有端到端 FP32 和 device-local readout 路径。当前冻结配方在导入 Python 前设置 `PYTORCH_ENABLE_MPS_FALLBACK=0`、`PYTORCH_MPS_FAST_MATH=0`；新 runner 未接好时应查适配差异，不能据此静默退回 CPU 或重装环境。跨 CUDA FP64 / MPS FP32 不是逐位等价接续。
 
-授权实验若被矿工占用，可按既有授权核对路径、UID、自动拉起入口后让位并读回资源；不自动恢复矿工，不触碰无关服务，不把主机清空扩大为额外实验授权。dgx1 不自动并入训练池。
+授权实验若被矿工占用，可按既有授权核对路径、UID、自动拉起入口后让位并读回资源；不自动恢复矿工，不触碰无关服务，不把主机清空扩大为额外实验授权。gpu-node-1 不自动并入训练池。
 
 ## 4. 速度优化：先减无用计算，再用实测判断
 
@@ -100,14 +100,14 @@ MPS 已有端到端 FP32 和 device-local readout 路径。当前冻结配方在
 
 | 主机 / 表 | 完整 readout 秒/步 | 优化后秒/步 | 测得比值 |
 | --- | ---: | ---: | ---: |
-| dgx2 / discoscm_076 | 1.3807 | 0.2968 | 4.65× |
-| dgx2 / discoscm_095 | 1.3820 | 0.2971 | 4.65× |
-| dustinstudio / discoscm_076 | 0.9378 | 0.2659 | 3.53× |
-| dustinstudio / discoscm_095 | 0.9231 | 0.3773 | 2.45× |
-| gongqian-mini / scm_mixed_v1_017 | 0.4484 | 0.1572 | 2.85× |
+| gpu-node-2 / discoscm_076 | 1.3807 | 0.2968 | 4.65× |
+| gpu-node-2 / discoscm_095 | 1.3820 | 0.2971 | 4.65× |
+| cpu-eval-node-2 / discoscm_076 | 0.9378 | 0.2659 | 3.53× |
+| cpu-eval-node-2 / discoscm_095 | 0.9231 | 0.3773 | 2.45× |
+| control-node-mini / scm_mixed_v1_017 | 0.4484 | 0.1572 | 2.85× |
 | zichao-mini / scm_mixed_v1_040 | 1.8014 | 0.5575 | 3.23× |
 
-[测速方法与六份原始回执](../../experiments/local/v54-nano-speed-20260921/README.md)。这是 Nano 内部实现比较，不能写成 Nano 相对 Small 的速度优势，也不能外推为全部 old120 或整段训练同等加速；deepthought 没有这组速度比值。
+[测速方法与六份原始回执](../../experiments/local/v54-nano-speed-20260921/README.md)。这是 Nano 内部实现比较，不能写成 Nano 相对 Small 的速度优势，也不能外推为全部 old120 或整段训练同等加速；gpu-validation-node 没有这组速度比值。
 
 一次早期 MPS 行裁剪尝试超过当时的严格更新容差，旧脚本因而没有测速。这没有证明拟合失败，也没有证明现用列裁剪是最快方案。后来按用户要求，把细粒度数值比较降为诊断：后续候选以运行正确、有限值、速度和固定 Query 曲线判断。历史测速使用当时脚本，其结果不能改称后来宽松默认下的新实验；可选 full-versus-full 控制入口存在，但未运行。
 
@@ -165,9 +165,9 @@ cumulative_actual_cap = N + E + new_extra_budget
 
 | 任务 | S | E | U | N | 本阶段 extra 预算 | actual 累计上限 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| dgx2 标准 Small | 122,520 | 1,110 | 123,630 | 983,040 | 301,182 | 1,285,332 |
-| dustinstudio Nano | 202,560 | 2,130 | 204,690 | 1,105,920 | 316,176 | 1,424,226 |
-| gongqian-mini Small-H4 | 23,520 | 2,400 | 25,920 | 983,040 | 335,832 | 1,321,272 |
+| gpu-node-2 标准 Small | 122,520 | 1,110 | 123,630 | 983,040 | 301,182 | 1,285,332 |
+| cpu-eval-node-2 Nano | 202,560 | 2,130 | 204,690 | 1,105,920 | 316,176 | 1,424,226 |
+| control-node-mini Small-H4 | 23,520 | 2,400 | 25,920 | 983,040 | 335,832 | 1,321,272 |
 
 例如 Small 的 v2 新 actual 预算为 `860,520 + 301,182 = 1,161,702`；加上已做的 `123,630`，得到累计上限 `1,285,332`。不能把 `N` 误当尚未训练的步数，也不能把历史 `E` 清零或重复相加。
 
@@ -240,7 +240,7 @@ W&B `_step` 在这套镜像中是 outbox 投递序号，不是训练步数；绘
 
 升级 observer 时，先核验准确的本机 PID、命令和 panel 根；用 SQLite backup 保存一致快照与配置/游标。此次 pinned SDK 0.23.0 的刷新验证使用一次 SIGINT，使旧 observer / wandb-core 有机会清理，再等退出和文件锁释放，用原 argv、SQLite 和 run ID 恢复。SIGTERM 不能假定等价于这种 flush 路径。**这是特定版本的已验证办法，不是向任意 Python 或远程 trainer 发信号的通用命令。** 退出或锁释放不符合预期时先定位，不强杀重试。
 
-本机监控环境是 `/Users/cms/.wehub/envs/tabu-wandb-monitor-20260922`，与训练 runtime 分离。认证复用已有登录；不把密钥、表格内容、权重、原始异常敏感文本或代码上传到监控。新增图表不要求在训练环境安装 W&B。
+本机监控环境是 `<local-home>/.wehub/envs/tabu-wandb-monitor-20260922`，与训练 runtime 分离。认证复用已有登录；不把密钥、表格内容、权重、原始异常敏感文本或代码上传到监控。新增图表不要求在训练环境安装 W&B。
 
 ## 10. 云端“运行中”不等于收到数据
 
@@ -281,7 +281,7 @@ Mean 与分位数可以是不同的稀疏 history 事件，读取时按事件类
 这次只改个人默认视图的过滤后，用户仍从通用项目入口看到三十多个实验。由此保留的经验是：**服务端过滤配置正确，不代表用户打开的就是该视图。** 后来创建具名 [restoration5.4](https://wandb.ai/zj3712/restoration?nw=brg2pegawui)，显式过滤以下三个 ID，最多三条 run 曲线，关闭自动生成 panels，直接给带 `nw` 的链接：
 
 ```text
-v54-small-replay-v2-old120-dgx2-20260922
+v54-small-replay-v2-old120-gpu-node-2-20260922
 v54-nano-replay-v2-old120-dustin-20260922
 v54-small-h4-replay-v2-old120-gq-20260922
 ```
@@ -299,19 +299,19 @@ v54-small-h4-replay-v2-old120-gq-20260922
 5. 核对 observer/outbox/cloud，按需要抽有限窗口读回；保存时间戳 JSON/Markdown 和当前入口。
 6. 只读回查不自动启动、重启或追加预算。终态后按当前授权收口，全部当前任务终结再总结并暂停回查。
 
-当前四个 panel 的 `monitor.py` 可从仓库根调用；它们通过 SSH 只读训练，**会写本地时间戳快照及 CURRENT.md**，不会启动或改变训练。jarvis 的新阶段曝光从零开始，不能继承 Nano 父任务的统计：
+当前四个 panel 的 `monitor.py` 可从仓库根调用；它们通过 SSH 只读训练，**会写本地时间戳快照及 CURRENT.md**，不会启动或改变训练。assistant-node 的新阶段曝光从零开始，不能继承 Nano 父任务的统计：
 
 ```bash
-/Users/cms/.wehub/envs/tabu-wandb-monitor-20260922/bin/python \
+<local-home>/.wehub/envs/tabu-wandb-monitor-20260922/bin/python \
   experiments/local/v54-small-replay-v2-old120-20260922/monitor.py
 
-/Users/cms/.wehub/envs/tabu-wandb-monitor-20260922/bin/python \
+<local-home>/.wehub/envs/tabu-wandb-monitor-20260922/bin/python \
   experiments/local/v54-nano-replay-v2-old120-20260922/monitor.py
 
-/Users/cms/.wehub/envs/tabu-wandb-monitor-20260922/bin/python \
+<local-home>/.wehub/envs/tabu-wandb-monitor-20260922/bin/python \
   experiments/local/v54-small-h4-replay-v2-old120-20260922/monitor.py
 
-python3 experiments/local/v54-nano-dynamics4x-old120-jarvis-20260922/monitor.py
+python3 experiments/local/v54-nano-dynamics4x-old120-assistant-node-20260922/monitor.py
 ```
 
 | 现象 | 先查什么 | 合理处理 |
@@ -357,10 +357,10 @@ MLP/XGBoost 的历史报告也明确存在训练标签量、掩码与聚合差�
 | 模型、编码、Episode 与实现范围 | [V5.4 设计入口](../design/restoration-v54.md)；数学改动回 owner TeX |
 | 历史速度证据 | [Nano speed](../../experiments/local/v54-nano-speed-20260921/README.md) 的 results；不要覆盖旧回执 |
 | 当前 replay 规则、预算与迁移 | [replay-v2 根](../../experiments/local/v54-old120-replay-v2-20260922/README.md)及三个 panel |
-| dgx2 标准 Small | [Small v2 panel](../../experiments/local/v54-small-replay-v2-old120-20260922/README.md) |
-| dustinstudio Nano | [Nano v2 panel](../../experiments/local/v54-nano-replay-v2-old120-20260922/README.md) |
-| gongqian-mini Small-H4 | [H4 v2 panel](../../experiments/local/v54-small-h4-replay-v2-old120-20260922/README.md) |
-| jarvis Nano-Dynamics4x 独立任务 | [复制扩深 panel](../../experiments/local/v54-nano-dynamics4x-old120-jarvis-20260922/README.md)；只认该目录真实 launch / terminal 回执 |
+| gpu-node-2 标准 Small | [Small v2 panel](../../experiments/local/v54-small-replay-v2-old120-20260922/README.md) |
+| cpu-eval-node-2 Nano | [Nano v2 panel](../../experiments/local/v54-nano-replay-v2-old120-20260922/README.md) |
+| control-node-mini Small-H4 | [H4 v2 panel](../../experiments/local/v54-small-h4-replay-v2-old120-20260922/README.md) |
+| assistant-node Nano-Dynamics4x 独立任务 | [复制扩深 panel](../../experiments/local/v54-nano-dynamics4x-old120-assistant-node-20260922/README.md)；只认该目录真实 launch / terminal 回执 |
 | 统计、outbox、云端实收、生命周期和工作区 | [共享监控目录](../../experiments/local/v54-old120-wandb-20260922/README.md)；旧章节按所述阶段阅读 |
 | 旧 v1 的 120+30 历史 | [v1 rollout 报告](../reports/v54-old120-replay-rollout-2026-09-22.md)，不能代替 v2 合同 |
 

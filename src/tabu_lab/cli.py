@@ -417,6 +417,16 @@ def build_parser() -> argparse.ArgumentParser:
     pipeline.add_argument("--output", type=Path, required=True)
     pipeline.add_argument("--device", choices=("cpu", "cuda:0"), default="cuda:0")
     pipeline.set_defaults(handler=_run_restoration_pipeline_benchmark)
+
+    from tabu_lab.evaluation.numeric_cli import add_numeric_command
+    from tabu_lab.models.v11_inference.cli import add_v11_predict_command
+
+    add_v11_predict_command(subparsers)
+    evaluate = subparsers.add_parser(
+        "evaluate", help="deterministic offline evaluation utilities"
+    )
+    evaluate_sub = evaluate.add_subparsers(dest="evaluate_command", required=True)
+    add_numeric_command(evaluate_sub)
     return parser
 
 

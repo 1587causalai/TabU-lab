@@ -1,4 +1,4 @@
-# dgx2 Evolution Grow pilot — 2026-08-31
+# gpu-node-2 Evolution Grow pilot — 2026-08-31
 
 Status: `local_unissued`
 
@@ -26,7 +26,7 @@ graphs, world mixture, sampling policy, objective, and evaluation protocol are
 
 ## Execution and restart acceptance
 
-- Host: `dgx2` / physical hostname `spark-b5b3`.
+- Host: `gpu-node-2` / physical hostname `spark-b5b3`.
 - Accelerator: NVIDIA GB10, CUDA 13.0, driver 590.48.01.
 - Runtime: `wehub/ml-gpu:20260712`, PyTorch `2.12.0.dev20260322+cu130`.
 - Preflight: no CUDA compute process, 0% GPU utilization, about 98 GiB available
@@ -41,7 +41,7 @@ graphs, world mixture, sampling policy, objective, and evaluation protocol are
 
 Run root:
 
-`/home/cms/tabubase-runs/20260831-evolution-grow-pilot-v1`
+`<remote-home>/tabubase-runs/20260831-evolution-grow-pilot-v1`
 
 The exact portable dirty-source archive is retained under `identity/` with
 SHA-256

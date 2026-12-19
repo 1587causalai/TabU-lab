@@ -9,7 +9,7 @@ Tokenizer: `cell-tokenizer.v2`, source-scoped frozen codebook, `B=100`, seed `17
 ## Outcome
 
 An independent exploratory panel of eight additional numeric-only OpenML CTR23
-tables was evaluated on dgx2 (`spark-b5b3`). The frozen TabUBase arm sees every
+tables was evaluated on gpu-node-2 (`spark-b5b3`). The frozen TabUBase arm sees every
 row in the train partition with its label and every held-out predictor in one
 transductive episode. Held-out responses are scorer-only values. No optimizer is
 created and every frozen arm has byte-identical before/after parameter hashes.
@@ -38,7 +38,7 @@ the source for classification coverage.
 | Splits | `1729,2718,31415`, train fraction `0.7` |
 | Frozen optimizer gates | `optimizer_created=false`, `frozen_arm_optimizer_created=false` |
 | Hash gate | `all_frozen_arm_parameter_hashes_unchanged=true` |
-| Runtime | dgx2 / `spark-b5b3`, Docker `wehub/ml-gpu:20260712`, Python 3.12.3, torch `2.12.0.dev20260322+cu130`, CUDA 13.0 |
+| Runtime | gpu-node-2 / `spark-b5b3`, Docker `wehub/ml-gpu:20260712`, Python 3.12.3, torch `2.12.0.dev20260322+cu130`, CUDA 13.0 |
 
 ## Common held-out metrics
 

@@ -297,7 +297,7 @@ The inspected branch was `codex/tabubase-eval-chain` at
 dirty; 405 dirty/untracked entries were observed before this implementation.
 No unrelated user change was cleaned, reset, or committed.
 
-The `dgx2` alias resolved to physical host `spark-b5b3`. Before execution it had
+The `gpu-node-2` alias resolved to physical host `spark-b5b3`. Before execution it had
 no TabUBase process and no GPU compute process. The historical PT-S1 root was
 left intact and isolated execution ID `tabubase-real-full-context-v1` was used;
 the machine-local root is intentionally omitted.

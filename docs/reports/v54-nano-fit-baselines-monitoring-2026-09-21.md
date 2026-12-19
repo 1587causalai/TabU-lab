@@ -14,7 +14,7 @@
 
 ## 2. 本轮实验身份
 
-本地 repo：`/Users/cms/.openclaw/workspace/projects/causal-superintelligence/TabU/tabu-lab`。
+本地 repo：`<workspace>/projects/causal-superintelligence/TabU/tabu-lab`。
 
 以下两个代码路径相对仓库根目录，其他链接相对此文；原始数据、manifest 和运行状态保留在本机实验目录，未随 Git 分发。仓库中的本文只保存阶段性结论和索引：
 
@@ -40,10 +40,10 @@
 
 | 表 | target index（从 0 起） | 主机 | 已记录设备 / 精度 |
 | --- | ---: | --- | --- |
-| discoscm_095 | 31 | dgx2 | CUDA / FP64 |
-| scm_mixed_v1_001 | 11 | deepthought | CUDA / FP64 |
-| discoscm_076 | 31 | dustinstudio | MPS / FP32 |
-| scm_mixed_v1_017 | 7 | gongqian-mini | MPS / FP32 |
+| discoscm_095 | 31 | gpu-node-2 | CUDA / FP64 |
+| scm_mixed_v1_001 | 11 | gpu-validation-node | CUDA / FP64 |
+| discoscm_076 | 31 | cpu-eval-node-2 | MPS / FP32 |
+| scm_mixed_v1_017 | 7 | control-node-mini | MPS / FP32 |
 | scm_mixed_v1_040 | 11 | zichao-mini | MPS / FP32 |
 
 远端冻结根为各主机 `~/tabu-v54-nano-fit-20260921-8db026b/`，结果位于 `runs/v54-nano-fit-20260921/<table>.r0/`。ALLOCATION 登记的 source SHA 为 `8db026b30a6a2b071f0c0bfc8745ed686dcf4f0f68db886d61f69393d106ba87`；正式复现还需核对远端实际 source/runtime 与 manifest 身份，不能以此目录名代替验证。

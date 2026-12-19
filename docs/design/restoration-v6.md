@@ -57,7 +57,7 @@ successful-update budget together. The single-table repaired run also needs its
 recovery-budget receipt. A changed configuration is a new run with declared
 initialization; it does not overwrite or rename the historical result.
 
-Historical execution precision is CUDA/FP64 on DGX2 and MPS/FP32 on the Macs,
+Historical execution precision is CUDA/FP64 on gpu-node-2 and MPS/FP32 on the Macs,
 using each receipt's pinned runtime (`wehub-python --profile train-20260920`
 where recorded). CPU unit tests below validate contracts; they are not a new
 GPU/MPS qualification run, a repeated full training experiment, or a guarantee

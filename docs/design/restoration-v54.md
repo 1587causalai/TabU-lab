@@ -198,7 +198,7 @@ the complete-cycle `start_normal_cursor` (S), and inherited
 `start_extra_updates` (E). Its actual `max_updates` is N + E + (N−S)/120 × 42.
 Finish the parent's pending normal/replay cycle before migration; do not
 retroactively replay earlier cycles or erase inherited extra updates. V2
-has been used for gongqian-mini Small-H4, dgx2 standard Small and dustinstudio Nano
+has been used for control-node-mini Small-H4, gpu-node-2 standard Small and cpu-eval-node-2 Nano
 as explicit migrations. Each retains its existing normal-update budget and
 ancestor history. A new weights-only experiment may also start this policy with
 S=E=0; that is a separate zero-exposure task, not a migration of parent updates.

@@ -10,7 +10,7 @@
 | E4 | 历史新120（历史档案） | 3,840 updates，新表 median accuracy 60.48%→90.99%，旧表99.26%→80.88%；同时换 Muon，无 scratch 对照，不能证明预训练增益 |
 | E5 | real12 历史报告（历史档案） | 不同训练阶段和读出对照；历史 reserved 已观察，比较预算不匹配；TAR/旧 Restoration 均不等于 V5.3 |
 | E6 | V5.3 编码对照与单表验收说明（历史档案） | 短对照、充分拟合和用户撤销统一 1e-3 门槛分别记录；单表验收不等于八表通过 |
-| E7 | V5.3 八表共享协议（历史档案） | 当前一个共享模型、均衡曝光、raw4 混合类型校准；当前状态需读取 DGX2 原始收据 |
+| E7 | V5.3 八表共享协议（历史档案） | 当前一个共享模型、均衡曝光、raw4 混合类型校准；当前状态需读取 gpu-node-2 原始收据 |
 
 ## 六级阶梯的资格状态
 
@@ -18,7 +18,7 @@
 
 ## E7 本次只读观察
 
-DGX2 原始根：`/home/cms/experiments/tabu-v53-eight-independent-20260919-6293e95/joint-eight-raw4-20260919-r2/`。
+gpu-node-2 原始根：`<remote-home>/experiments/tabu-v53-eight-independent-20260919-6293e95/joint-eight-raw4-20260919-r2/`。
 
 来源：`summarize_joint.py` 读取 `experiment/run/updates.jsonl` 与 `evaluation-000-000012288-periodic.json`。2026-09-19T22:29:41+08:00 另查容器 `tabu-v53-joint8-20260919` 为 running；GPU 利用率 74%、62°C。未修改训练或复制数据/权重。
 

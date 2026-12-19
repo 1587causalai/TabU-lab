@@ -64,7 +64,7 @@ The inspected branch was `codex/tabubase-eval-chain` at
 deleted, or unmerged paths. These changes are not converted into a clean commit
 or issued receipt by this report.
 
-No relevant local TabUBase process was running. The `dgx2` host resolved to
+No relevant local TabUBase process was running. The `gpu-node-2` host resolved to
 `spark-b5b3`; it was reachable, had no TabUBase process, and had no GPU compute
 process before the new run. Historical execution ID
 `tabubase-codebook-b100-v1` was intact but was not a Git checkout. It was
@@ -77,7 +77,7 @@ The source snapshot used by the `v4` run has source-tree SHA-256:
 `fe66094cea2a35f1e993613991eb4cc39d7ec84bd3859e271ff21dd6fe0bfe83`
 
 The final post-run check again found no TabUBase Python process and no GPU
-compute process on `dgx2`; the artifact filesystem had 977 GiB free. The local
+compute process on `gpu-node-2`; the artifact filesystem had 977 GiB free. The local
 worktree remains dirty at the same branch and HEAD, now with 219 tracked dirty
 entries and 221 untracked entries, with no staged, deleted, or unmerged entry.
 
@@ -214,11 +214,11 @@ was materialized and evaluated without changing the old6 estimand. The panel is
 Banknote Authentication, Segment, Spambase, Airfoil Self Noise, Concrete
 Compressive Strength, and QSAR Fish Toxicity.
 
-The `dgx2` container could not reach OpenML; the first attempt stopped before
+The `gpu-node-2` container could not reach OpenML; the first attempt stopped before
 any model arm or result receipt. Exact pinned data were then materialized on the
 local host, validated against data ID, version, upstream MD5, license, target,
 shape, and missingness, transferred as a 24-file cache, and revalidated on
-`dgx2`. Key provenance digests are:
+`gpu-node-2`. Key provenance digests are:
 
 - evaluation source-tree SHA-256: `be724be9a405e3da405f3c212fd38ffdd1b63fce808ff4956e4b00f51734f922`;
 - checked manifest file SHA-256: `86e31b9a94f09555881aaaf624b5f2c43849d70f1f52b2abf0b24e55114c9f20`;

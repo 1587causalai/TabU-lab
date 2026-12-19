@@ -12,7 +12,7 @@
 
 ## Bound identities
 
-- Host: `dgx2` (`spark-b5b3`), direct SSH execution; no agent or bot surface.
+- Host: `gpu-node-2` (`spark-b5b3`), direct SSH execution; no agent or bot surface.
 - Runtime: `wehub/ml-gpu:20260712`, Python 3.12.3, PyTorch
   `2.12.0.dev20260322+cu130`, scikit-learn 1.8.0, NVIDIA GB10.
 - Evaluation source revision:
@@ -98,9 +98,9 @@ panel.
 ## Receipts
 
 - Run root:
-  `/home/cms/tabubase-runs/20260901-v3.1-frozen-full-context-new6-v1`.
+  `<remote-home>/tabubase-runs/20260901-v3.1-frozen-full-context-new6-v1`.
 - Aggregate receipt:
-  `/home/cms/tabubase-runs/20260901-v3.1-frozen-full-context-new6-v1/receipts/panel.json`.
+  `<remote-home>/tabubase-runs/20260901-v3.1-frozen-full-context-new6-v1/receipts/panel.json`.
 - Aggregate receipt self-hash:
   `a99f163f609cd8e617da8c2ab2861f06496b8590e2832c62683a636a9c9ec649`.
 - Dataset receipts are in the sibling `receipts/` directory; execution logs

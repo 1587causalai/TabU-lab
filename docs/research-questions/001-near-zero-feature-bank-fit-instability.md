@@ -3,7 +3,7 @@
 **记录日期**：2026-09-05  
 **状态**：Open research question；已有确定的实现错误修复，但理论解释尚未闭合  
 **模型**：TabU-v2 / TabUR cell-as-query 结构  
-**证据等级**：DGX2 `local_unissued` 直接拟合诊断；不是 ICL、泛化或 capability claim
+**证据等级**：gpu-node-2 `local_unissued` 直接拟合诊断；不是 ICL、泛化或 capability claim
 
 ## 1. 为什么记录这个问题
 
@@ -281,10 +281,10 @@ correlation: 1.0000, 1.0000, 0.9972
 
 ## 11. 实验记录与复现入口
 
-DGX2 实验目录：
+gpu-node-2 实验目录：
 
 ```text
-/home/cms/tabu-v2-real-fit-20260905/
+<remote-home>/tabu-v2-real-fit-20260905/
 ```
 
 主要 artifact：
@@ -305,7 +305,7 @@ real-fit-diabetes-warmup-f-only-20260905.json
 当前 canonical structural design：
 
 ```text
-/Users/cms/.openclaw/workspace/projects/causal-superintelligence/TabU/tabu-genesis-seed/TABU_STRUCTURAL_DESIGN.tex
+<workspace>/projects/causal-superintelligence/TabU/tabu-genesis-seed/TABU_STRUCTURAL_DESIGN.tex
 ```
 
 其中 response law 明确写作：
