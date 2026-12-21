@@ -6,12 +6,18 @@ row/column rounds, 24 `OTransformer` blocks, `4×128` Unit carrier, gain-free
 classification Q/K RMSNorm, in-forward augmented-QR ridge readout, and
 128-quantile original-unit regression readout; 4,618,880 parameters).
 
-## 1. Weight Bundle Contract (Not Stored in Git)
+## 1. Weight Bundle Contract (External Immutable Release)
 
 Following the repository's tripartite boundary ([`NOTICE`](../../NOTICE)), the
-18.90 MB pure-inference tensor archive is distributed as an external immutable
-release bundle rather than committed to the Git source tree. A valid bundle
-directory `<bundle-dir>` contains two files:
+18.90 MB pure-inference tensor archive is distributed via GitHub Releases rather
+than stored in the Git source tree:
+
+```bash
+curl -fL -O https://github.com/1587causalai/TabU-lab/releases/download/v0.2.0/tabu-v11-base-909-cpu-inference-v1.tar.gz
+tar -xzf tabu-v11-base-909-cpu-inference-v1.tar.gz
+```
+
+The extracted `v11-base-909-inference/` directory contains:
 
 - `manifest.json` — format `"TabU V11 base 909 CPU inference v1"`, binding
   parent checkpoint SHA-256
@@ -32,21 +38,21 @@ Synthetic smoke-test CSV tables are included under
 mkdir -p outputs
 
 tabu-lab v11-predict \
-  --bundle <bundle-dir> \
+  --bundle v11-base-909-inference \
   --support examples/v11-inference/binary.csv \
   --query examples/v11-inference/query.csv \
   --target target --task classification \
   --output outputs/binary.csv
 
 tabu-lab v11-predict \
-  --bundle <bundle-dir> \
+  --bundle v11-base-909-inference \
   --support examples/v11-inference/multiclass.csv \
   --query examples/v11-inference/query.csv \
   --target target --task classification \
   --output outputs/multiclass.csv
 
 tabu-lab v11-predict \
-  --bundle <bundle-dir> \
+  --bundle v11-base-909-inference \
   --support examples/v11-inference/regression.csv \
   --query examples/v11-inference/query.csv \
   --target target --task regression \
