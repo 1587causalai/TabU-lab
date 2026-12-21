@@ -1,0 +1,128 @@
+{
+  "schema_version": "tabu.v11_inference.provenance.v1",
+  "model_identity": "TabU V11 base 909",
+  "code_license": "Apache-2.0",
+  "training_source_revision": "52465e8de4d378310dc9701074ce9a9b628a5031",
+  "otransformer_p02_snapshot_revision": "77f696841f6eb0884cd3a22cd68b081dd41ed1a5",
+  "parent_checkpoint": {
+    "step": 909,
+    "cumulative_tables_per_task": 7272,
+    "sha256": "4c2205f695070dc94f5dfdb84e13bab1e12ca1ea5dfd78828cf8b9603d245d95"
+  },
+  "inference_weights_contract": {
+    "bundle_format": "TabU V11 base 909 CPU inference v1",
+    "file": "model.safetensors",
+    "size_bytes": 18902632,
+    "sha256": "bc0be398d70d8d017152a28b3c43d3da77b6a6a0151b9c77bdda3c4542b32ef7",
+    "source_manifest_sha256": "299bfe8e1a8f1dfcfc2f3e6834bf076efc6dc8f1b6cf6e1ceacb9e1a4cdb8d80",
+    "git_tracked": false,
+    "weight_license": "Apache-2.0 (distributed via immutable release bundle, verified by SHA-256 at load time)"
+  },
+  "donor_files": {
+    "examples/v11-inference/binary.csv": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/examples/binary.csv",
+      "donor_sha256": "0bccbbd2ce225fedfbc592894cee1353614644da5d8465c1381e0afb98237ffe",
+      "donor_size_bytes": 470
+    },
+    "examples/v11-inference/multiclass.csv": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/examples/multiclass.csv",
+      "donor_sha256": "7cf222093a35b187885f9d77ce2d1a3ad542c4d366140a515d972ca4fcdc90ba",
+      "donor_size_bytes": 518
+    },
+    "examples/v11-inference/query.csv": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/examples/query.csv",
+      "donor_sha256": "7868597fd38dafbea2961fda3f596a0730e7837f09ab52fc97252c46330551d9",
+      "donor_size_bytes": 68
+    },
+    "examples/v11-inference/regression.csv": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/examples/regression.csv",
+      "donor_sha256": "8496c91e7d4a89a6e6e7e8a683bec3fdc628393ad2e3e1bd3ab1e2da66b4f30b",
+      "donor_size_bytes": 701
+    },
+    "src/tabu_lab/models/v11_inference/candidate/codec.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/candidate/codec.py",
+      "donor_sha256": "8a66832277b78d5d3ed075dd27b9d0de270a7a04f87ee0b3224d908e5bc3a87b",
+      "donor_size_bytes": 7924
+    },
+    "src/tabu_lab/models/v11_inference/candidate/learned_origin.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/candidate/learned_origin.py",
+      "donor_sha256": "cacfd7b52e4c04da585a37cf95c26986002108d7e4f2e536364ca1cfc6d8952a",
+      "donor_size_bytes": 858
+    },
+    "src/tabu_lab/models/v11_inference/cli.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/v11_cpu_inference.py",
+      "donor_sha256": "dd97e9b12df2a8c40f2e531215d1678987f0643fa5e472ccbffa3a4994acb757",
+      "donor_size_bytes": 12517
+    },
+    "src/tabu_lab/models/v11_inference/codec.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/codec.py",
+      "donor_sha256": "d38b11eabee958e4c2ca5bb9b0516d4d9c6f5d48ec39b4abb7d1ce2dd8451764",
+      "donor_size_bytes": 7814
+    },
+    "src/tabu_lab/models/v11_inference/otransformer/__init__.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/otransformer/__init__.py",
+      "donor_sha256": "eeabae62090c2e0961ecd33fa842e93bb61d5814ef1b117d1e76d77f2ae1d6f7",
+      "donor_size_bytes": 401
+    },
+    "src/tabu_lab/models/v11_inference/otransformer/_module.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/otransformer/_module.py",
+      "donor_sha256": "f886e8aad5a4d7d03a7f403362ecdb30ae11e61145112a06f0cab53de4d0180f",
+      "donor_size_bytes": 4700
+    },
+    "src/tabu_lab/models/v11_inference/otransformer/attention.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/otransformer/attention.py",
+      "donor_sha256": "1ac9aaf7682851fe18ecb08937176ad9fc6cd1f7afab19ea67df24310069e629",
+      "donor_size_bytes": 7644
+    },
+    "src/tabu_lab/models/v11_inference/otransformer/block.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/otransformer/block.py",
+      "donor_sha256": "9eb22db2170c27cae3256d517740d4acdc076939188d1c8f6fc94fcfe30e193a",
+      "donor_size_bytes": 4582
+    },
+    "src/tabu_lab/models/v11_inference/otransformer/config.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/otransformer/config.py",
+      "donor_sha256": "e58e650f6deed71fe3ce848efb4bbcc9f71f6f1304507863c5a2fc8f8460c39d",
+      "donor_size_bytes": 2154
+    },
+    "src/tabu_lab/models/v11_inference/otransformer/presence.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/otransformer/presence.py",
+      "donor_sha256": "51bf951c94d44b05ad5b9d77fa9ab6037056ad5483510fb464ee01fc47d9e157",
+      "donor_size_bytes": 2736
+    },
+    "src/tabu_lab/models/v11_inference/quantile_model.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/quantile_model.py",
+      "donor_sha256": "592aa8d20214b641828a4597d74df5c52668c303125aa8e1160f1c3fdac43756",
+      "donor_size_bytes": 12958
+    },
+    "src/tabu_lab/models/v11_inference/quantile_readout.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/quantile_readout.py",
+      "donor_sha256": "14f5a385dbefe7e7538f5de4e9c438232bb7ac7543252f954df71323ca252b43",
+      "donor_size_bytes": 4604
+    },
+    "src/tabu_lab/models/v11_inference/query_leverage.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/query_leverage.py",
+      "donor_sha256": "723c342b4a092a490fb7c104dbf041b3f9dcdd0d054df389df487e93dfe3aa52",
+      "donor_size_bytes": 6726
+    },
+    "src/tabu_lab/models/v11_inference/reference_projection.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/reference_projection.py",
+      "donor_sha256": "d7c431c2fb2f32a32fccad3e223078f153844f991a0f24472feb77c3ffe4ec24",
+      "donor_size_bytes": 2044
+    },
+    "src/tabu_lab/models/v11_inference/ridge.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/ridge.py",
+      "donor_sha256": "cf7526e4237055adf0fa2ca96f351b4cb3d7059f134ed4713a359b8e084b48ce",
+      "donor_size_bytes": 4366
+    },
+    "src/tabu_lab/models/v11_inference/v11_qk_v2.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/v11_qk_v2.py",
+      "donor_sha256": "78d1093a774fe8494750b81a3574ba39e9d50236df4f1c54c60bdb2c30249177",
+      "donor_size_bytes": 6502
+    },
+    "src/tabu_lab/models/v11_inference/wiring.py": {
+      "donor_source": "preparations/tabu-closeout-20261123/.private/TabU-V11-909-offline/.private/v11-native/wiring.py",
+      "donor_sha256": "71d850da637c278ec881428245db7663e644ae3f661ef2163d2b1461c9db154d",
+      "donor_size_bytes": 3550
+    }
+  }
+}

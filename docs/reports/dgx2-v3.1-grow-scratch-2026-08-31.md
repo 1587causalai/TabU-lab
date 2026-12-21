@@ -1,4 +1,4 @@
-# TabUBase / TabUR v3.1 dgx2 Grow scratch report
+# TabUBase / TabUR v3.1 gpu-node-2 Grow scratch report
 
 Date: 2026-08-31  
 Status: `local_unissued`  
@@ -9,7 +9,7 @@ transfer evidence, or an accepted capability claim.
 
 The new synthetic prior was trained from fresh initialization for both independent
 model lanes. Exact resume from the old v2/v3 snapshot was not used because the data
-snapshot changed. Both v3.1 runs completed 1500 updates on dgx2 and passed the final
+snapshot changed. Both v3.1 runs completed 1500 updates on gpu-node-2 and passed the final
 artifact audit.
 
 - TabUBase: completed; best held-out checkpoint is step 500.
@@ -38,9 +38,9 @@ artifact audit.
 
 The immutable run root is:
 
-`/home/cms/tabubase-runs/20260831-v3.1-grow-scratch-v1`
+`<remote-home>/tabubase-runs/20260831-v3.1-grow-scratch-v1`
 
-The dgx2 preflight used Python 3.12.3, PyTorch
+The gpu-node-2 preflight used Python 3.12.3, PyTorch
 `2.12.0.dev20260322+cu130`, CUDA 13.0, and NVIDIA GB10. Its file SHA-256 is
 `0b71cd48aa9df49f98adef2944960b3647df8d5bf01c565c6e3c00eee2175ca4`.
 
@@ -65,7 +65,7 @@ When the v3.0 Base run resumed from step 8, deterministic step 9 drew
 global OOM and killed the Python process with exit code 137 before the next
 checkpoint. The incident receipt is:
 
-`/home/cms/tabubase-runs/20260831-evolution-grow-pilot-v1/incidents/base-resume-to-1500-global-oom.json`
+`<remote-home>/tabubase-runs/20260831-evolution-grow-pilot-v1/incidents/base-resume-to-1500-global-oom.json`
 
 Its SHA-256 is
 `fdaa558f07e6606e1b4db9082f81c7306c8cc1cd338715802eed1ffaa855bc35`.

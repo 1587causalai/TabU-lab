@@ -96,7 +96,7 @@ whereas MLP/XGBoost are ordinary inductive fits.
   [portable local-artifact index](local-artifact-index.json), SHA-256
   `4b06f4d1a12e10376f14b07f52fd2e7b6faf57b34eae880c69ff5ee7fa655d38`
 - Execution ID: `tabubase-real-finetune-openml8-v1` (machine-local root omitted)
-- Remote physical host: `dgx2` / `spark-b5b3`
+- Remote physical host: `gpu-node-2` / `spark-b5b3`
 - Runtime: Docker `wehub/ml-gpu:20260712`, Python 3.12.3, torch `2.12.0.dev20260322+cu130`, scikit-learn `1.8.0`, XGBoost `3.3.0`, CUDA device
 - Remote source snapshot SHA recorded in receipt: `9527494510ac789f0ec158b627cdf41e2332a80bc3c7a8c161415b892a8cc49b`
 

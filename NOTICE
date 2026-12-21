@@ -1,0 +1,53 @@
+TabU-Lab
+Copyright 2026 Heyang Gong and WeHub Research
+
+This product includes software developed at WeHub Research
+(https://research.wehub.us/tabu-lab/ | https://github.com/1587causalai/TabU-lab).
+
+================================================================================
+1. Tripartite License Boundary: Source Code, Pretrained Weights, and Datasets
+================================================================================
+
+(a) Repository Source Code (Apache-2.0):
+    Unless explicitly noted otherwise below, all Python source code, operator
+    primitives, pure-inference runtime modules, CLI utilities, unit tests,
+    synthetic smoke-test CSV fixtures, and documentation in this repository
+    are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+(b) Pretrained Model Weights (Separate Release Artifacts — Not Stored in Git):
+    Pretrained checkpoint binaries and pure-inference tensor archives are NOT
+    stored in this Git source tree and are governed by the explicit license
+    accompanying each immutable weight release manifest:
+      - TabU V11 base 909 pure-inference bundle (`model.safetensors`,
+        18,902,632 bytes, SHA-256
+        `bc0be398d70d8d017152a28b3c43d3da77b6a6a0151b9c77bdda3c4542b32ef7`):
+        released under the Apache License, Version 2.0 via immutable external
+        release artifacts and verified by 64-hex SHA-256 at load time.
+      - Other or future pretrained checkpoints remain governed by their own
+        accompanying weight release terms.
+
+(c) External Benchmark and Evaluation Datasets (Upstream Terms):
+    External tabular datasets referenced by evaluation harnesses or tutorials
+    (including OpenML tasks and TabArena benchmark splits) remain subject to
+    their respective original authors' licenses, citation requirements, and
+    terms of use.
+
+================================================================================
+2. Retained Attribution for Historical Synthetic Episode Fixture Generator (MIT)
+================================================================================
+
+The offline fixture-generation directory
+`experiments/local/tar-diverse-120-fit/corpus/generator-source/` contains a
+5-file static snapshot (`generator.py`, `scm_v1.py`, `sources.py`,
+`requirements.txt`, and `LICENSE`) derived from:
+
+  - Upstream repository: https://github.com/1587causalai/tabuf-episode-api
+  - Copyright: Copyright (c) 2026 Heyang Gong
+  - License: MIT License (full text retained alongside the snapshot at
+    `experiments/local/tar-diverse-120-fit/corpus/generator-source/LICENSE`)
+
+Per `MIGRATION_PROVENANCE.md`, exact per-file SHA-256 digests are recorded in
+`experiments/local/tar-diverse-120-fit/corpus/manifest.json` under
+`generator_files`. These files serve solely as reproducible synthetic corpus
+fixture-generation support and are not imported by `tabu_lab` at package
+install or runtime.

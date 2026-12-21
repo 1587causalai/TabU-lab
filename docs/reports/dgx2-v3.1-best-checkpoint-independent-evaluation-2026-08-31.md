@@ -7,7 +7,7 @@ transfer evidence, or an accepted capability claim.
 
 ## Outcome
 
-Two independent checkpoint evaluation receipts were issued on dgx2:
+Two independent checkpoint evaluation receipts were issued on gpu-node-2:
 
 - TabUBase: selected step 500 checkpoint;
 - TabUR: selected step 1500 checkpoint.
@@ -123,13 +123,13 @@ Audit file SHA-256:
 `a23de2f23da72510574c1a5018cf399b032df7979639646e5a0c6e2c7e06b71d`.
 
 The local implementation gate passed 44 change-scoped tests, Ruff, and full manifest
-validation before the clean source archive was transferred to dgx2.
+validation before the clean source archive was transferred to gpu-node-2.
 
 ## Artifact locations
 
 Run root:
 
-`/home/cms/tabubase-runs/20260831-v3.1-best-checkpoint-eval-v1`
+`<remote-home>/tabubase-runs/20260831-v3.1-best-checkpoint-eval-v1`
 
 Receipts:
 

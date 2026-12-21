@@ -262,7 +262,7 @@ The inspected branch is `codex/tabubase-eval-chain` at commit
 `3502fdd80539f2a8b9703cc4e4546fd01f3826ce`. The pre-existing dirty worktree was
 preserved; no unrelated file was reset or cleaned.
 
-The `dgx2` alias resolves to physical host `spark-b5b3`. The accepted runs used
+The `gpu-node-2` alias resolves to physical host `spark-b5b3`. The accepted runs used
 isolated execution ID `tabubase-expanded-synthetic-long-context-v1`, runtime
 image `wehub/ml-gpu:20260712`, Python 3.12.3, torch
 `2.12.0.dev20260322+cu130`, CUDA 13.0, and an offline pinned
@@ -279,7 +279,7 @@ model result. The final new6 receipt uses the original absolute cache path so
 the strict source-manifest hashes match the baseline without weakening the
 comparator.
 
-The post-run audit found no TabUBase or GPU compute process on dgx2.
+The post-run audit found no TabUBase or GPU compute process on gpu-node-2.
 Final local validation passes 58/58 focused tests and ruff on every changed
 Python file.
 

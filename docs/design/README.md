@@ -60,7 +60,9 @@ For the TabICLv2 authors' results and implementation, see their
 
 | Generation | Where to start | What the record covers |
 | --- | --- | --- |
+| Primitives & metrics (`v0.2.0`) | [OLinearAttention & ONorm](../../src/tabu_lab/primitives/olinear_attention.py), [Numeric predictive gains](../tutorials/numeric-predictive-metrics.md) | Presence-decoupled $O(N)$ linear attention with pure-additive K-fold OOF readout, and support-median floored-MAD `R² / S_log / S_asinh` scoring. |
 | V11.6.0 | [Algorithm A prototype](../../experiments/v11.6.0/README.md) | Shared and query-local ridge readouts, four-table batching, and synthetic CPU checks for classification and regression. |
+| V11 base 909 (`v0.2.0`) | [Offline inference guide](../tutorials/v11-offline-inference.md), [Provenance manifest](../../src/tabu_lab/models/v11_inference/PROVENANCE.json), [v0.2.0 release](https://github.com/1587causalai/TabU-lab/releases/tag/v0.2.0) | Frozen 4.62M-parameter joint classification and 128-quantile regression CPU FP32 runtime (`tabu-lab v11-predict`) and synthetic CSV fixtures. |
 | V8, V8.1, V8.2 | [Completion API](../../src/tabu_lab/models/completion_v8/README.md), [V8 integration](../reviews/v8-integration-20261011/README.md), [V8.2 validation](../reviews/v82-integration-20261012/README.md) | The merged masked-completion baseline and optional learned feature codes, linear row attention, and supervised attention. |
 | V7 and V7.3 | [Restoration guide](../tutorials/v7-restoration-modes.md), [integration](../reviews/v73-integration-20261008/README.md), [reversible row encoder](../reviews/v73-row-reversible64-20261008/README.md) | Cyclic restoration, masking modes, and opt-in row encoders. The reports document scoped checks and migration experiments. |
 | V6 | [Model contract](restoration-v6.md), [experiment archive](../../experiments/history/v6-20260930/README.md) | Target broadcasting, experiment source snapshots, and replay procedures. |

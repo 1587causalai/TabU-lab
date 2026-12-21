@@ -15,7 +15,7 @@ collect/read followed by direct row interaction. The 128 slots remain present fo
 small tables. The default `reference_fp64` backend uses FP64 auxiliary and terminal arithmetic.
 The explicit `experimental_fp32` backend supports the separately recorded MPS
 recipe; it is a distinct numerical configuration.
-CPU correctness and bounded DGX2 CUDA forward/backward have been checked;
+CPU correctness and bounded gpu-node-2 CUDA forward/backward have been checked;
 throughput depends on episode size. See the local benchmark protocol below.
 
 ## Named model sizes

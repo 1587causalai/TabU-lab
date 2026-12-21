@@ -49,7 +49,7 @@ The three PT-S1 endpoint checkpoint hashes are:
 At the user's request, an independent tenfold extension completed under a new
 identity: `PT-S2 = 200,000 worlds / 200,000 updates`. Seed 1729 used checkpoints
 at `0/20k/50k/100k/150k/200k`; it required the passed PT-S1 seed-1729 result and
-wrote to `tabubase-pt-s2-seed-1729`. On `dgx2` (`spark-b5b3`) with CUDA, the
+wrote to `tabubase-pt-s2-seed-1729`. On `gpu-node-2` (`spark-b5b3`) with CUDA, the
 initial validation loss was `1.1675147` and the final loss was `0.1561162`
 (86.6% lower). The finite, exact-resume, and validation-improvement gates all
 passed. PT-S1 artifacts remain unchanged. This extension is exploratory and
@@ -104,7 +104,7 @@ artifact ID is `real-panel-pt-s2-seed-1729-lr1e-4`
 The training path now supports an explicit `emit_trace=False` fast mode. It is
 used only inside the exploratory pretraining loop; public/evaluation forward
 continues to emit the full truth-free trace and routing diagnostics. On the
-same `dgx2` CUDA environment, a 35-update A/B benchmark measured:
+same `gpu-node-2` CUDA environment, a 35-update A/B benchmark measured:
 
 | Training path | Mean wall time / update |
 |---|---:|
@@ -254,7 +254,7 @@ evidence rather than a sealed one-time test result.
   (`sha256:66a722e8ed69f881cc28e3835ba8a74bd96cf8e136b58abc5727954b7fdeecfd`)
 - Portable locators: [local-artifact index](local-artifact-index.json)
 - Execution ID: `tabubase-scale-v1` (machine-local root omitted)
-- Primary host: `dgx2` / `spark-b5b3`, NVIDIA GB10
+- Primary host: `gpu-node-2` / `spark-b5b3`, NVIDIA GB10
 - Benchmark source-tree hash:
   `8b3dc490cea22c480fd8065b6051e7dcb9ffd4df6842ff194d3dab3b22547b9f`
 

@@ -58,7 +58,7 @@ episode 协议决定哪些 Cell 成为 Query；Query-only loss 决定哪些误�
 - `TabU_V5p4_Unified_Composition.tex`：本包主源，自包含编译。
 - `TabU_V5p4_Unified_Composition.pdf`：与主源配套的编译稿；附录「第五代模型尺寸档」含全部五档。
 - 冻结基线：原工作区 `TabU/latex/model-factory/table-restoration/TabU_V5p3_Refined_Complete/README.md` 与同目录主 TeX。
-- 最小 nominal 对照实验身份：原工作区 `TabU/research-proposals/small128-unit3-nominal44-dustinstudio-20260921/README.md`。该实验效果待验证；dgx2 Small-128＋3 Unit 仍是旧 \(128/8\) nominal，不能当作本编码的效果证据。
+- 最小 nominal 对照实验身份：原工作区 `TabU/research-proposals/small128-unit3-nominal44-cpu-eval-node-2-20260921/README.md`。该实验效果待验证；gpu-node-2 Small-128＋3 Unit 仍是旧 \(128/8\) nominal，不能当作本编码的效果证据。
 
 ## 编译
 
@@ -75,7 +75,7 @@ latexmk -xelatex -synctex=1 -interaction=nonstopmode -halt-on-error TabU_V5p4_Un
 本稿是设计文档。统一公式、几何恒等式和解码规则以主 TeX 为准。
 
 - 未把主代码默认值改为 \(q_a+b_{a,c}\)，也未把训练代码的 `unit_layers` 默认从 0 改为 3，也未实现 \(K>1\) subtokens。
-- 未把 dustinstudio 预检或任何未完成拟合写成性能结论。
+- 未把 cpu-eval-node-2 预检或任何未完成拟合写成性能结论。
 - 未重跑 V5.3 的算子检查；那些报告仍只覆盖 V5.3 身份。
 - 编码范数和类别间距离会变，不能单凭编码 MSE 下降判断拟合改善。
 

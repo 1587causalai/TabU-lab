@@ -76,7 +76,7 @@ python -m tabu_lab.cli restoration v7-fit --config examples/v7-restoration/mixed
 
 ## Independent review
 
-The `mini-reviewer` agent on `gongqian-mini` was invoked in read-only review mode
+The `mini-reviewer` agent on `control-node-mini` was invoked in read-only review mode
 through its documented direct Hermes profile. Both invocations exited successfully.
 The initial snapshot contained 228 hash-verified files and the main-based patch at
 `a7882cb22113188b52592374c4c24ba80e09589c`. Static review covered hidden-truth

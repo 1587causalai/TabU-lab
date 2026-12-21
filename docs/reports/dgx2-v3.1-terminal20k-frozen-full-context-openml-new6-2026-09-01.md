@@ -1,7 +1,7 @@
-# dgx2 v3.1 terminal-20k frozen full-context OpenML `new6`
+# gpu-node-2 v3.1 terminal-20k frozen full-context OpenML `new6`
 
 Date: 2026-09-01  
-Host: `dgx2` (`spark-b5b3`)  
+Host: `gpu-node-2` (`spark-b5b3`)  
 Evidence status: `local_unissued`
 
 ## Result
@@ -37,7 +37,7 @@ macros. `tabu_base=false` and `tabu_row=false`.
 ## Change from the earlier frozen checkpoint panel
 
 The comparator is the prior panel receipt at
-`/home/cms/tabubase-runs/20260901-v3.1-frozen-full-context-new6-v1/receipts/panel.json`.
+`<remote-home>/tabubase-runs/20260901-v3.1-frozen-full-context-new6-v1/receipts/panel.json`.
 Negative deltas are improvements because lower is better.
 
 | Task | Arm | Earlier checkpoint | Terminal 20k | Delta |
@@ -56,7 +56,7 @@ family claim.
 ## Frozen execution identity
 
 - accepted run root:
-  `/home/cms/tabubase-runs/20260901-v3.1-terminal20k-frozen-full-context-new6-v6`;
+  `<remote-home>/tabubase-runs/20260901-v3.1-terminal20k-frozen-full-context-new6-v6`;
 - request hash:
   `205431164c77d58ff43f926e14bafe689946545c38163f95e3f91e217c54c850`;
 - data panel hash:
@@ -79,7 +79,7 @@ checkpoint has 20k cumulative training updates after the frozen warm-start.
 | TabUR/row | `1dbf1ef08010b440064b170624539c1b2b51e780cb071ba3873ba80cdb3d5ea3` | `7eaf865dc1d009fd1506be123d26179ed25e5a143e2b49ebd2fab21d91b59b49` | `4fe23411844352320f95e04d82101f258328c653269ad22dc2253678384e430a` |
 
 The exact offline OpenML cache is
-`/home/cms/tabubase-eval/20260830-openml-new6-eval-v1/data-cache`.
+`<remote-home>/tabubase-eval/20260830-openml-new6-eval-v1/data-cache`.
 All six pinned data IDs load from that cache. The runtime used Python 3.12.3,
 torch `2.12.0.dev20260322+cu130`, CUDA 13.0, scikit-learn 1.8.0, and scipy
 1.18.0.

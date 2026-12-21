@@ -15,7 +15,7 @@ to formal evidence.
 ## Review identity
 
 - Reviewer: `mini-reviewer`, independent of the developer.
-- Runtime: Hermes on `gongqian-mini`.
+- Runtime: Hermes on `control-node-mini`.
 - Invocation: direct, read-only Hermes one-shot against an isolated Git-bundle
   clone; no wrapper or public write path was used.
 - Human approval: Gong explicitly approved the push on 2026-08-31.
@@ -77,7 +77,7 @@ constant-branch, and regex-literal corrections. Ruff is clean.
 - `scripts/build_model_source_manifest.py --check` cannot access the private
   model-factory source from a public clone. Its checked-in fallback manifest was
   available, and the three public copies were byte-identical.
-- The dgx2 evaluation report cites host-local artifact paths. It consistently
+- The gpu-node-2 evaluation report cites host-local artifact paths. It consistently
   labels those artifacts `local_unissued`; public readers cannot independently
   open the checkpoint files from the repository alone.
 
@@ -111,7 +111,7 @@ The developer independently re-ran the repaired default environment and obtained
 
 ## Review limitations
 
-- The reviewer did not re-run CUDA/MPS, long-duration training, or dgx2-hosted
+- The reviewer did not re-run CUDA/MPS, long-duration training, or gpu-node-2-hosted
   checkpoint evaluation; those artifacts were checked only through their
   identities, receipts, and declared hashes.
 - XGBoost was absent from the incremental review environment.

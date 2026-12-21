@@ -19,20 +19,20 @@ PYTHONPATH=src python scripts/run_tabur_evaluation_ladder.py --device cpu
 ```
 
 本轮完整 runner 在当前 clean worktree 的 CPU float32 路径通过，六层状态均为
-`implemented / passed / local_unissued / none`。`dgx2` 的 CUDA/PyTorch 环境已
+`implemented / passed / local_unissued / none`。`gpu-node-2` 的 CUDA/PyTorch 环境已
 确认（NVIDIA GB10、CUDA 可用）。按实验请求停止了占用 GPU 的 Docker
 `qwen38-dflash2` 容器后，CUDA 长跑已完成；运行结束复核 GPU 利用率为 0%，容器
 没有自动重启。
 
 已准备远端独立快照：
-`/home/cms/experiments/tabur-querybase-runtime-cf2d5a0`（commit `cf2d5a0`）。
+`<remote-home>/experiments/tabur-querybase-runtime-cf2d5a0`（commit `cf2d5a0`）。
 远端应使用 host-owned `~/.local/bin/wehub-python` 的 Docker GPU backend；native
 CPU venv 缺少 `pydantic`，不能作为本项目实验环境。GPU 服务释放后可直接运行：
 
 ```bash
-ssh dgx2 'cd /home/cms/experiments/tabur-querybase-runtime-cf2d5a0 && \
+ssh gpu-node-2 'cd <remote-home>/experiments/tabur-querybase-runtime-cf2d5a0 && \
   ~/.local/bin/wehub-python scripts/run_tabur_evaluation_ladder.py --device cuda \
-  --output /home/cms/experiments/tabur-querybase-runtime-cf2d5a0/results/ladder.json'
+  --output <remote-home>/experiments/tabur-querybase-runtime-cf2d5a0/results/ladder.json'
 ```
 
 ## 结果摘要
@@ -52,10 +52,10 @@ completion checkpoint → supervised profile 的隐式迁移。$g_t>0$ 才表示
 任务上损失更低；本轮两个 bounded task 都是负值，不能推出 TabUR 没有预训练价值，
 也不能推出有泛化能力。
 
-## dgx2 CUDA 复核
+## gpu-node-2 CUDA 复核
 
 原始结果保存在：
-`/home/cms/experiments/tabur-querybase-runtime-cf2d5a0/results/ladder-dgx2-2026-08-30.json`。
+`<remote-home>/experiments/tabur-querybase-runtime-cf2d5a0/results/ladder-gpu-node-2-2026-08-30.json`。
 运行环境为 host-owned Docker GPU backend、NVIDIA GB10、
 `torch 2.12.0.dev20260322+cu130`。六层 ladder 仍全部为
 `implemented / passed / local_unissued / none`。
@@ -69,8 +69,8 @@ completion checkpoint → supervised profile 的隐式迁移。$g_t>0$ 才表示
 
 同一 CUDA 环境还生成了两个 profile-bound checkpoint：
 
-- `/home/cms/experiments/tabur-querybase-runtime-cf2d5a0/results/tabur-row-pretrain-completion-dgx2.safetensors`
-- `/home/cms/experiments/tabur-querybase-runtime-cf2d5a0/results/tabur-row-pretrain-supervised-dgx2.safetensors`
+- `<remote-home>/experiments/tabur-querybase-runtime-cf2d5a0/results/tabur-row-pretrain-completion-gpu-node-2.safetensors`
+- `<remote-home>/experiments/tabur-querybase-runtime-cf2d5a0/results/tabur-row-pretrain-supervised-gpu-node-2.safetensors`
 
 completion checkpoint 已完成同 profile 加载校验；profile identity 不匹配会在 tensor
 loading 前拒绝。它们仍是 local diagnostic artifacts，不是 formal receipt。
@@ -94,7 +94,7 @@ loading 前拒绝。它们仍是 local diagnostic artifacts，不是 formal rece
   `PYTORCH_ENABLE_MPS_FALLBACK=0` 的 Stage 3 smoke 中，local-linear 的
   `torch.linalg.solve` 路径触发了 `torch.AcceleratorError`；因此 MPS 当前只记为
   可用性实验路径，不作为稳定通过证据。CPU float32 是必过路径，长跑优先使用
-  `dgx2` CUDA。
+  `gpu-node-2` CUDA。
 
 ### 当前预训练 smoke
 
@@ -126,7 +126,7 @@ context rows 的 `EvidenceEpisode.forward_values`，缺失 predictor 用 context
 主门槛是 target-cell-weighted aggregate `pretrained_mse <= linear_regression_mse`；
 context=8/16/32 的 bucket 结果同时保留为更严格诊断。
 
-dgx2 的两轮有界扩容结果（均为 CUDA、`pretrain_rows=64`、held-out
+gpu-node-2 的两轮有界扩容结果（均为 CUDA、`pretrain_rows=64`、held-out
 `eval_worlds=48`、contexts 8/16/32）如下：
 
 | scale | worlds / steps | aggregate TabUR | aggregate OLS | 主门槛 | context=32 bucket |
@@ -145,17 +145,17 @@ bucket 仍约高 5.8%，所以不能描述为“所有 context 都达到 OLS”�
 
 主门槛通过的完整结果与 checkpoint：
 
-- `/home/cms/experiments/tabur-querybase-runtime-threshold-c357b0e/results/linear-icl-acceptance/tabur-linear-icl-threshold.json`
-- `/home/cms/experiments/tabur-querybase-runtime-threshold-c357b0e/results/linear-icl-acceptance/tabur-linear-icl-scale-01-w1024-s3000.safetensors`
-- `/home/cms/experiments/tabur-querybase-runtime-threshold-c357b0e/results/linear-icl-acceptance/tabur-linear-icl-scale-01-w1024-s3000.identity.json`
+- `<remote-home>/experiments/tabur-querybase-runtime-threshold-c357b0e/results/linear-icl-acceptance/tabur-linear-icl-threshold.json`
+- `<remote-home>/experiments/tabur-querybase-runtime-threshold-c357b0e/results/linear-icl-acceptance/tabur-linear-icl-scale-01-w1024-s3000.safetensors`
+- `<remote-home>/experiments/tabur-querybase-runtime-threshold-c357b0e/results/linear-icl-acceptance/tabur-linear-icl-scale-01-w1024-s3000.identity.json`
 
 完整扩容日志（scale 1–4 与 scale 5–6）保存在：
 
-- `/home/cms/experiments/tabur-querybase-runtime-threshold-d6bb0c3/results/linear-icl-scale/tabur-linear-icl-threshold.json`
-- `/home/cms/experiments/tabur-querybase-runtime-threshold-d6bb0c3/results/linear-icl-scale-large/tabur-linear-icl-threshold.json`
+- `<remote-home>/experiments/tabur-querybase-runtime-threshold-d6bb0c3/results/linear-icl-scale/tabur-linear-icl-threshold.json`
+- `<remote-home>/experiments/tabur-querybase-runtime-threshold-d6bb0c3/results/linear-icl-scale-large/tabur-linear-icl-threshold.json`
 
 这些结果都是 `local_unissued` synthetic diagnostics；没有 formal receipt、真实数据
-迁移、foundation-model 或 accepted capability claim。dgx2 运行结束后再次确认
+迁移、foundation-model 或 accepted capability claim。gpu-node-2 运行结束后再次确认
 `qwen38-dflash2` 为 `exited`、GPU 利用率 0%，因此没有留下后台训练或推理服务。
 
 ## TabUR vs MLP/XGBoost synthetic ICL
@@ -164,7 +164,7 @@ bucket 仍约高 5.8%，所以不能描述为“所有 context 都达到 OLS”�
 held-out world、每个 target feature，MLP 与 XGBoost 只在前 `context_rows` 个完整行上
 拟合；query 行中被 mask 的 predictor 统一填充为 context mean。TabUR、OLS、MLP、XGBoost
 只在同一 query target cells 上计分，指标仍为 `context_standardized_target_mse`。
-MLP/XGBoost 的配置 hash 固定，dgx2 runtime 版本为 scikit-learn `1.8.0`、XGBoost
+MLP/XGBoost 的配置 hash 固定，gpu-node-2 runtime 版本为 scikit-learn `1.8.0`、XGBoost
 `3.3.0`。
 
 24 个 held-out worlds 的 scale sweep：
@@ -186,8 +186,8 @@ MLP/XGBoost 的配置 hash 固定，dgx2 runtime 版本为 scikit-learn `1.8.0`�
 因此当前 bounded synthetic frozen-ICL gate 在 aggregate 和三个 context bucket 上
 均通过（`threshold_met=true`）。原始结果：
 
-- `/home/cms/experiments/tabur-querybase-runtime-classical-f91df66/results/large-eval48/tabur-classical-icl-threshold.json`
-- `/home/cms/experiments/tabur-querybase-runtime-classical-f91df66/results/scales/tabur-classical-icl-threshold.json`
+- `<remote-home>/experiments/tabur-querybase-runtime-classical-f91df66/results/large-eval48/tabur-classical-icl-threshold.json`
+- `<remote-home>/experiments/tabur-querybase-runtime-classical-f91df66/results/scales/tabur-classical-icl-threshold.json`
 
 这证明的是当前 synthetic world family、context policy 和预算下的相对性能，尚不能
 外推到真实数据、独立 benchmark 或 foundation-model 能力；正式结论仍需要固定数据
@@ -213,7 +213,7 @@ target-cell-weighted MSE：
 | pretrained_shuffled | 1.861789 | 1.838857 | 1.955444 | 1.876247 |
 
 结果文件：
-`/home/cms/experiments/tabur-querybase-runtime-stages-2e44bf7/results/stage5-frozen-icl-world48.json`。
+`<remote-home>/experiments/tabur-querybase-runtime-stages-2e44bf7/results/stage5-frozen-icl-world48.json`。
 
 ### 2. Synthetic pretraining + real-task fine-tuning lift
 
@@ -229,8 +229,8 @@ Iris/Diabetes split、label budget=64、20 updates 下比较 pretrained 与 scra
 本轮没有观察到正向 fine-tuning lift；这表示当前 synthetic supervised generator
 与这两个真实任务的对齐不足，不能据此宣称预训练无价值，也不能形成 transfer claim。
 结果文件：
-`/home/cms/experiments/tabur-querybase-runtime-stages-d45009a/results/stage6-finetune-lift.json`。
+`<remote-home>/experiments/tabur-querybase-runtime-stages-d45009a/results/stage6-finetune-lift.json`。
 
-Stage 5/6 仍均为 `local_unissued`。实验期间 dgx2 的 `qwen38-dflash2` 曾按
+Stage 5/6 仍均为 `local_unissued`。实验期间 gpu-node-2 的 `qwen38-dflash2` 曾按
 `unless-stopped` 策略自动恢复，已再次显式停止；最终状态为 `exited`、GPU 利用率
 0%。

@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tabu-lab"
-version = "0.1.0.dev0"
-description = "TabU-TAR reference modeling with explicit legacy runtime compatibility."
+version = "0.2.0"
+description = "TabU tabular foundation model primitives, V11 pure-inference runtime, and evaluation tools."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "WeHub Research"}]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
@@ -60,6 +60,7 @@ tabu_lab = [
   "py.typed",
   "specs/*.json",
   "specs/models/*.yaml",
+  "models/v11_inference/PROVENANCE.json",
 ]
 
 [tool.pytest.ini_options]
