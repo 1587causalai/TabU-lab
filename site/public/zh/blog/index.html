@@ -1,17 +1,64 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>研究札记 — TabU-lab</title><meta name="description" content="研究札记 · 2026-10-24 · TabU-lab research retrospective">
-<meta name="theme-color" content="#050b14"><link rel="canonical" href="https://research.wehub.us/tabu-lab/zh/blog/">
-<link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/"><link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/">
-<link rel="icon" href="/tabu-lab/assets/tabu-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/tabu-lab/styles.css?v=20261024"><link rel="stylesheet" href="/tabu-lab/experiments.css?v=20261024">
-<meta property="og:title" content="研究札记 — TabU-lab"><meta property="og:url" content="https://research.wehub.us/tabu-lab/zh/blog/">
-</head><body data-site-version="tabu-lab-site-v20261024-retrospective">
-<a class="skip-link" href="#main">跳到正文</a>
-<header class="site-header"><nav class="nav-shell" aria-label="主导航">
-<a class="brand" href="https://research.wehub.us/tabu-lab/zh/"><img src="/tabu-lab/assets/tabu-mark.svg" width="36" height="36" alt=""><span><strong>TabU-lab</strong><small>Research notebook</small></span></a>
-<div class="nav-actions"><div class="nav-links" id="nav-links"><a href="https://research.wehub.us/tabu-lab/zh/experiments/">实验</a><a href="https://research.wehub.us/tabu-lab/zh/blog/">研究札记</a><a href="https://wehub.us/gong/tabular-foundation-models/model-atlas/">模型图谱 ↗</a><a href="https://wehub.us/gong/tabular-foundation-models/development-system/">研发体系 ↗</a></div><div class="language-switch"><a href="https://research.wehub.us/tabu-lab/blog/">EN</a></div><button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">展开导航</span><span></span><span></span></button></div>
-</nav></header><main id="main" class="notebook section-shell"><aside class="evidence-note" data-milestone="20261029"><a href="https://research.wehub.us/tabu-lab/zh/blog/speed-bottleneck-breakthrough-20261029/">速度瓶颈突破：16／128与执行优化，完整步约快3.34×／2.30×。 →</a></aside><aside class="evidence-note" data-reviewed-on="2026-10-29"><a href="https://research.wehub.us/tabu-lab/zh/experiments/research-update-20261029/">最新：同10080任务比较已完成，查看回归、分类与成本边界。 →</a></aside><div class="notebook-heading"><span class="kicker">TabU-lab / Notes</span><h1>研究札记</h1><p class="lead">记录问题、实验与判断怎样变化。</p></div><div class="experiment-grid"><article class="experiment-card" data-research-note="v113-presence-aux-query-ablation"><time datetime="2026-11-26">2026-11-26 · 消融实验</time><h2><a href="v113-presence-aux-query-ablation/">TabU 消融札记：多一个参数，多一行数据，真的值得吗？</a></h2><p>参与度要不要学、辅助 Query 要不要留？两组现有训练与第 900 步的真实表比较。</p></article><article class="experiment-card"><time>2026-10-24</time><h2><a href="https://research.wehub.us/tabu-lab/zh/blog/october-research-retrospective/">十月研究回顾：从拟合走向可迁移的规律</a></h2><p>这一个月，我们逐渐把“模型学会了什么”拆成几个可以分别回答的问题：单个规律是否可学，多个规律能否共存，新的读出是否有帮助，以及训练目标是否奖励了希望得到的能力。下面五组实验保留了收益，也保留了没有走通的尝试。</p></article><article class="experiment-card"><time>2026-08-27</time><h2><a href="introducing-tabu-lab/">介绍 TabU-lab：表格基础模型开放实验室</a></h2><p>创站文章，保留当时的计划与证据状态。当前进展请读十月回顾与实验记录。</p></article></div></main>
-<footer class="site-footer"><div class="section-shell footer-inner"><p>TabU-lab · 整理发布 2026-10-24</p><nav><a href="https://research.wehub.us/tabu-lab/zh/">首页</a><a href="https://research.wehub.us/">WeHub Research ↗</a></nav></div></footer>
-<script src="/tabu-lab/app.js?v=20261024"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研究手记 · TabU-lab</title>
+  <meta name="description" content="每篇手记从一个问题出发，记录对照、结果和仍然说不准的地方。">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/zh/blog/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/">
+  <link rel="icon" href="../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="研究手记 · TabU-lab">
+  <meta property="og:description" content="每篇手记从一个问题出发，记录对照、结果和仍然说不准的地方。">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/zh/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "研究手记", "description": "每篇手记从一个问题出发，记录对照、结果和仍然说不准的地方。", "url": "https://research.wehub.us/tabu-lab/zh/blog/", "inLanguage": "zh-CN"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../journal.css?v=20261220c">
+  <script defer src="../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-zh-CN-index-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="../"><img src="../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">表格基础模型研究手记</span>
+    <div class="nav"><a href="../#current">近期研究</a><a href="../#training">训练曲线</a><a href="../blog/">研究手记</a><a href="../#research-timeline">档案</a></div>
+    <a class="language" href="../../blog/" hreflang="en" lang="en">EN</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><div class="paper reading"><p class="kicker">TabU-lab · 2026</p><h1>研究手记</h1><p class="lead">每篇手记从一个问题出发，记录对照、结果和仍然说不准的地方。</p>
+        <ul class="entries"><li><time datetime="2026-12-16">2026-12-16</time>
+        <div><h2><a href="../blog/individual-response/">起点不同，反应就不同吗？</a></h2>
+        <p>两个人的成绩相差十分。多练一小时，两人都能提高两分。模型能把原来的差距和练习带来的变化分开吗？</p></div><span aria-hidden="true">↗</span></li><li><time datetime="2026-12-14">2026-12-14</time>
+        <div><h2><a href="../blog/training-curves/">再训 4,096 步，还能提高多少？</a></h2>
+        <p>从 4,096 步到 16,384 步，三条训练曲线的终点都比起点高。只看最后一段，结论就分开了。</p></div><span aria-hidden="true">↗</span></li><li><time datetime="2026-12-14">2026-12-14</time>
+        <div><h2><a href="../blog/shared-budget/">分类和回归，该共用一个模型吗？</a></h2>
+        <p>同一份权重既能预测房价，也能判断类别。为了学会第二种任务，模型少看了一半回归表。这笔账该怎么算？</p></div><span aria-hidden="true">↗</span></li><li><time datetime="2026-12-13">2026-12-13</time>
+        <div><h2><a href="../blog/categorical-columns/">换合成数据之前，先查一列是怎么读的</a></h2>
+        <p>同一个开关让购物数据的预测更准，却让房价预测更差。把所有表取平均，这件事几乎看不出来。</p></div><span aria-hidden="true">↗</span></li><li><time datetime="2026-12-11">2026-12-11</time>
+        <div><h2><a href="../blog/before-training/">还没训练，模型为什么已经会预测？</a></h2>
+        <p>从 V11.3 到 V23，我们把同一个问题反过来问。知道了训练后能得几分，还得知道开始前能得几分。</p></div><span aria-hidden="true">↗</span></li></ul>
+        <h2>往期文章</h2><ul class="earlier"><li><time datetime="2026-11-30">2026-11-30</time><a href="https://research.wehub.us/tabu-lab/zh/blog/tabarena-regression-survey/">TabArena 前 30+ 模型怎样做回归？</a></li>
+<li><time datetime="2026-11-28">2026-11-28</time><a href="https://research.wehub.us/tabu-lab/zh/blog/v113-presence-aux-query-ablation/#checkpoint-inference">同一份权重，15 胜、22 胜、24 胜</a></li>
+<li><time datetime="2026-11-26">2026-11-26</time><a href="https://research.wehub.us/tabu-lab/zh/blog/v113-presence-aux-query-ablation/">多一个参数，多一行数据，真的值得吗？</a></li>
+<li><time datetime="2026-11-22">2026-11-22</time><a href="https://research.wehub.us/tabu-lab/zh/blog/v11-classification-residual-retrieval/">向相似样本借残差，为什么反而让分类预测变差？</a></li>
+<li><time datetime="2026-10-29">2026-10-29</time><a href="https://research.wehub.us/tabu-lab/zh/blog/speed-bottleneck-breakthrough-20261029/">训练速度的瓶颈在哪里？</a></li>
+<li><time datetime="2026-10-29">2026-10-29</time><a href="https://research.wehub.us/tabu-lab/zh/experiments/research-update-20261029/">相同任务上的预测表现与成本</a></li>
+<li><time datetime="2026-10-24">2026-10-24</time><a href="https://research.wehub.us/tabu-lab/zh/blog/october-research-retrospective/">十月研究回顾，从拟合走向迁移</a></li>
+<li><time datetime="2026-10-20">2026-10-20</time><a href="https://research.wehub.us/tabu-lab/zh/experiments/v9-reconstruction/">重构误差减半，新观测风险几乎没变</a></li>
+<li><time datetime="2026-08-27">2026-08-27</time><a href="https://research.wehub.us/tabu-lab/zh/blog/introducing-tabu-lab/">介绍 TabU-lab</a></li>
+</ul><div class="resources" id="ledger">
+          <a href="../blog/">全部手记 ↗</a>
+          <a href="https://research.wehub.us/tabu-lab/zh/experiments/">实验记录 ↗</a>
+          <a href="../../december-2026.json">本期数据 ↓</a>
+          <a href="https://research.wehub.us/tabu-lab/models/">模型目录 ↗</a>
+        </div></div></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">欢迎复现实验、提供算力或提出新问题。</span>
+  <a id="protocol" href="https://research.wehub.us/tabu-lab/zh/support/">支持研究 ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../agent.json">项目数据</a> · 龚鹤扬 · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

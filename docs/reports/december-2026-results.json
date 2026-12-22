@@ -1,0 +1,123 @@
+{
+  "schema_version": "tabu.public-report-summary.v1",
+  "through": "2026-12-22",
+  "privacy_level": "Privacy-L0",
+  "scope": "Verified local training and diagnostic summaries. Dev48, Blind20, and Blind30-v2 are repeatedly inspected local diagnostic panels, not official TabArena rankings. Oracle R^2 is scored against latent noiseless means and must not be mixed with noisy-label R^2.",
+  "companion_journal_snapshot": "site/public/december-2026.json",
+  "prior_4arm_seed1_2026_12_20": {
+    "architecture": "Lattice 38.34M",
+    "protocol": "1x IEEE CPU FP32, Support <= 512, matched train/eval cat_mask, padded_cols_fed=0, seed=20261213, effective batch_size=32, mean of s3072/s3584/s4096 (12/12 weights SHA-256 verified)",
+    "source_receipt_sha256": "ac8536d7fa9a402ac02d40f5a7372644533a6f3f7b5958a7585f378ac1fe0c23",
+    "hard_stop_g1_triggered": true,
+    "arms": {
+      "C0_c0_graph_cat": {
+        "Dev48": 0.6995,
+        "Blind20": 0.7630,
+        "Blind30_v2": 0.7285,
+        "small20_s64": 0.5411,
+        "extrap20": -0.8374,
+        "protein": 0.3561
+      },
+      "P1_p1_graph_fixed": {
+        "Dev48": 0.6987,
+        "Blind20": 0.7543,
+        "Blind30_v2": 0.7213,
+        "small20_s64": 0.5522,
+        "extrap20": -0.6709,
+        "protein": 0.3316
+      },
+      "P2_p2_kumo": {
+        "Dev48": 0.7046,
+        "Blind20": 0.7640,
+        "Blind30_v2": 0.7457,
+        "small20_s64": 0.5508,
+        "extrap20": -0.5681,
+        "protein": 0.3424,
+        "unique_table_wins_vs_c0": "17/23",
+        "gates_passed": ["G2", "G3", "G4"]
+      },
+      "P3_p3_tabu_sota": {
+        "Dev48": 0.6960,
+        "Blind20": 0.7425,
+        "Blind30_v2": 0.7202,
+        "small20_s64": 0.5253,
+        "extrap20": -0.9932,
+        "protein": 0.3152
+      }
+    }
+  },
+  "v23_dissection_and_plateau": {
+    "six_arm_dissection_2026_12_20": {
+      "protocol": "1x CPU FP32, Support <= 512, 68 repeatedly inspected diagnostic tables (20 regression tables)",
+      "raw_x_only_dev48_reg12": 0.7005,
+      "raw_x_only_blind20_reg8": 0.7286,
+      "without_raw_x_s384_minus_rebuilt_s0_mean_r2_20reg": 0.04866,
+      "without_raw_x_improved_tables": "16/20",
+      "full_readout_net_gain": 0.00955,
+      "scalar_48_transplant_delta": -0.00022,
+      "source_sha256": {
+        "verdict_md": "3437acfc373485933b1f1e023233f76875ea437eda69fbe2be730541dcfee086",
+        "receipt_json": "7fb7044073e5d1e383224d5292e337520df0d9683a641459ad0d16858521794c",
+        "per_table_csv": "5c1791c40df4655b3d0991aa7824b3d25575dbd06f6dd4fd5ab9ab9d4669e477"
+      }
+    },
+    "plateau_deep_kernel_diagnostics_2026_12_22": {
+      "protocol": "CPU FP32, 4 threads, 1x, Support <= 512, historical frozen s128 vs s384 EMA",
+      "dev48_reg12": {
+        "raw_x_only": 0.70047,
+        "neural_distance_s128": 0.69095,
+        "neural_distance_s384": 0.69193,
+        "full_v23_s128": 0.70200,
+        "full_v23_s384": 0.69968
+      },
+      "blind20_reg8": {
+        "raw_x_only": 0.72858,
+        "neural_distance_s128": 0.69085,
+        "neural_distance_s384": 0.70987,
+        "neural_distance_delta": 0.01901,
+        "neural_distance_loo_all_positive": true,
+        "full_v23_s128": 0.73309,
+        "full_v23_s384": 0.73621,
+        "full_v23_delta": 0.00312,
+        "full_v23_loo_sign_flips": true
+      },
+      "raw_x_distance_selected_tables_s128_to_s384": "17/20 -> 19/20",
+      "oof_4fold_residual_chaining_blind20_deltas": {
+        "seed1": 0.00482,
+        "seed2": -0.00030,
+        "negative_without_pumadyn32nh_both_seeds": true
+      },
+      "continuation_s416_to_s768_status": "in_flight_pending_paired_checkpoints"
+    }
+  },
+  "three_axis_synthetic_diagnostics_2026_12_21": {
+    "models_and_controls_count": 15,
+    "protocol": "1x CPU FP32, Support-only preprocessing, zero overlap with Dev48/Blind20/Blind30-v2",
+    "source_report_sha256": "870f2fd2d6fcbf53a840dcffe09a6cb9fa26a4d1c0706023672a099bbd33197b",
+    "axis1_unit_local_response_128_worlds": {
+      "tabu_cf_v23": {
+        "opposite_slopes": "32/32",
+        "heterogeneous_magnitude": "32/32",
+        "shared_curve_false_alarms": "0/32",
+        "intercept_only_false_alarms": "3/32"
+      },
+      "tabu_v23_full": {
+        "opposite_slopes": "32/32",
+        "heterogeneous_magnitude": "28/32",
+        "shared_curve_false_alarms": "20/32",
+        "intercept_only_false_alarms": "26/32"
+      }
+    },
+    "axis2_irrelevant_column_dilution_oracle_r2": {
+      "tabu_v23_full": [0.552, 0.223],
+      "tabu_cf_v23": [0.495, 0.286],
+      "kumo_small": [0.670, 0.613],
+      "lattice_38m": [0.655, 0.620]
+    },
+    "axis3_low_snr_48_tables_highest_noise_oracle_r2": {
+      "tabu_v23_full": 0.503,
+      "tabu_cf_v23": 0.517,
+      "causilo_1_5": 0.537
+    }
+  }
+}

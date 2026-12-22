@@ -6,14 +6,19 @@ a [Chinese homepage](https://research.wehub.us/tabu-lab/zh/), and a
 
 ## Source
 
-- [English homepage](public/index.html)
-- [Chinese homepage](public/zh/index.html), [support page](public/zh/support/index.html),
-  and their [shared stylesheet](public/zh/research.css)
-- [Chinese experiment index](public/zh/experiments/index.html) is maintained here.
-  It preserves the October retrospective and links to earlier and later public reports.
-- [Experiment index](public/experiments/index.html) and [research notes](public/blog/index.html).
-  The checked-in reports preserve the published wording and dates of the pages
-  linked by the homepages.
+The [journal renderer](journal/render.py) produces the English and Chinese
+homepages, both blog indexes and the five pairs of December 2026 notes.
+Edit [paired copy](journal/notes.py) for articles and the renderer for the
+overview and archive. The [December snapshot](public/december-2026.json)
+contains aggregate observations and hashes of the source records. Its scope is
+local diagnostics. The chart connects measured checkpoints, with exact scores
+in the accompanying table. The dot grids group matched cases by their change
+in error status. Their order carries no chronological meaning.
+
+The pages share [styles](public/journal.css) and [controls](public/journal.js).
+Historical entries link directly to existing public records, including pages
+that are maintained outside this checkout. The Chinese support page and the
+experiment indexes keep their own styles and publication dates.
 
 Keep shared research status and evidence links consistent across the English
 and Chinese homepages. The [research support brief](../docs/research-support.md)
@@ -24,12 +29,17 @@ the generated catalog.
 ## Verify
 
 ```bash
+python3 -B site/journal/render.py
+python3 -B site/journal/render.py --check
 python3 scripts/verify_site.py
 ```
 
 This checks page metadata, local files and anchors, and the project card's
 catalog counts and evidence links. Mount `site/public/` at `/tabu-lab/` in a
-browser preview to match the production route.
+browser preview with the shared WeHub backdrop at `/assets/shxy/`.
+The December projection covers 14 HTML files, `journal.css`, `journal.js`,
+`december-2026.json` and `agent.json`. Keep the separate October catalog and
+historical reports intact.
 
 ## Production updates
 

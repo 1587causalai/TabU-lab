@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before changing the training data, check how a column is read · TabU-lab</title>
+  <meta name="description" content="The same switch improved predictions on a shopping dataset and hurt them on a housing dataset. The averages nearly hid both effects.">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/blog/categorical-columns/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/categorical-columns/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/categorical-columns/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/categorical-columns/">
+  <link rel="icon" href="../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Before changing the training data, check how a column is read · TabU-lab">
+  <meta property="og:description" content="The same switch improved predictions on a shopping dataset and hurt them on a housing dataset. The averages nearly hid both effects.">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/blog/categorical-columns/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Before changing the training data, check how a column is read", "description": "The same switch improved predictions on a shopping dataset and hurt them on a housing dataset. The averages nearly hid both effects.", "url": "https://research.wehub.us/tabu-lab/blog/categorical-columns/", "inLanguage": "en"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../journal.css?v=20261220c">
+  <script defer src="../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-en-categorical-columns-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="../../"><img src="../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">Tabular foundation model notebook</span>
+    <div class="nav"><a href="../../#current">Latest</a><a href="../../#training">Curves</a><a href="../../blog/">Research notes</a><a href="../../#research-timeline">Archive</a></div>
+    <a class="language" href="../../zh/blog/categorical-columns/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="Toggle theme"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← Research notes</a>
+        <p class="kicker">Data and evaluation <span>·</span> 2026-12-13</p><h1>Before changing the training data, check how a column is read</h1><p class="lead">The same switch improved predictions on a shopping dataset and hurt them on a housing dataset. The averages nearly hid both effects.</p>
+<h2>Is 3 a quantity or a category?</h2>
+<p>If 3 identifies a neighborhood, consecutive numbers need not indicate nearby places. The Lattice encoder accepts a mask that marks categorical columns. In our runs from scratch we had omitted this mask in training but supplied it at evaluation. This activated categorical encoding parameters that had received no training.</p>
+<p>We froze Lattice FULL at step 12,288 and turned off only the mask passed to the encoder at evaluation. Category IDs, other preprocessing and seeds stayed fixed. Scores on numerical-only tables were unchanged. Mean regression R² on Dev48 moved from 0.7092 to 0.7137.</p><div class="scroll"><table><caption>R² on three tables with categorical columns</caption><thead><tr><th scope="col">Table</th><th scope="col">Mask on</th><th scope="col">Mask off</th></tr></thead><tbody><tr><th scope="row">Diamonds</th><td>0.8968</td><td>0.9312</td></tr><tr><th scope="row">Black Friday</th><td>0.4019</td><td>0.4457</td></tr><tr><th scope="row">Ames Housing</th><td>0.8428</td><td>0.7587</td></tr></tbody></table></div>
+<h2>Looking at individual tables</h2>
+<p>Black Friday and Ames Housing both belong to Blind30-v2. One gained about 0.044 while the other lost about 0.084. The panel mean barely moved, from 0.7588 to 0.7580. An average alone could easily hide a difference introduced by the evaluation procedure.</p>
+<h2>Which synthetic tables should we generate?</h2>
+<p>If synthetic tasks are too easy, the model may underestimate noise on real tables. To test that idea we would hold the model, optimizer, table count and categorical handling fixed, vary only the generator and examine performance at different noise levels. The present check leaves the relative importance of data and architecture open.</p><p><a class="action" href="../../blog/training-curves/">Training curves under the original evaluation settings <span aria-hidden="true">→</span></a></p><aside><strong>Scope</strong><p>Mean R² gives each table equal weight. Higher is better. Dev48, Blind20 and Blind30-v2 have 12, 8 and 11 regression tables respectively. All three local panels have been inspected repeatedly. These results establish neither fresh holdout performance nor a TabArena rank. Up to 512 labeled rows per table, one model member, CPU FP32.</p>
+        <a href="../../december-2026.json">Summary data and source hashes ↓</a></aside>
+        <nav class="next">Read next<a class="action" href="../../blog/before-training/">Why can a model predict before training? <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">We welcome replications, computing support and new questions.</span>
+  <a id="protocol" href="https://github.com/1587causalai/TabU-lab/issues/new">Get involved ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../agent.json">Project data</a> · Heyang Gong · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

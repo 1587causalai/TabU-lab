@@ -8,6 +8,21 @@ revision in that checkpoint's record.
 
 ## Published research
 
+### December 2026 · Scaling, Prior 4-Arm, V23 Dissection & Three-Axis Diagnostics
+
+The [December 2026 training and diagnostics report](../reports/december-2026-training-and-diagnostics-2026-12-22.md)
+([structured JSON](../reports/december-2026-results.json)) and the
+[December 11–16 bilingual research journal](../../site/public/blog/index.html)
+([snapshot JSON](../../site/public/december-2026.json)) consolidate verified
+local experiments through 2026-12-22: 4,096→16,384 step scaling (`TabSil FULL`,
+`Kumo Small`, `Lattice FULL`), joint vs. regression-only and `Tab-Loop 4×3`
+depth sharing, categorical mask parity, the controlled `Prior 4-Arm` Seed-1
+adjudication (`P2` winning `17/23` unique tables; preregistered `G1` hard stop
+triggered), `V23` 6-arm representation dissection and plateau branch checks,
+and 15-model three-axis synthetic mechanism diagnostics. All real-table figures
+are local diagnostic panels (`Dev48`, `Blind20`, `Blind30-v2`), not official
+TabArena leaderboard scores.
+
 ### V10.4 · Kumo Small + CellRidge-1024
 
 The first TabArena submission pairs the NVIDIA Kumo Tabular Small backbone

@@ -3,259 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TabU-lab · 表格基座模型开放研究</title>
-  <meta name="description" content="TabU-lab 研究个体规律、表格恢复与预测。查看公开推理权重、评估结果和下一步的研究问题。">
-  <meta name="theme-color" content="#f7f7f0">
+  <title>表格基础模型研究手记 · TabU-lab</title>
+  <meta name="description" content="我们从头训练 TabU，研究如何借助表中其他行的规律，预测同一个体尚未观测到的结果。">
   <link rel="canonical" href="https://research.wehub.us/tabu-lab/zh/">
   <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/">
   <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/">
   <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/">
   <link rel="icon" href="../assets/tabu-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="research.css?v=20261126.2">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="TabU-lab · 表格基座模型开放研究">
-  <meta property="og:description" content="个体规律、表格恢复与预测。查看公开推理权重、评估结果和下一步的研究问题。">
+  <meta property="og:title" content="表格基础模型研究手记 · TabU-lab">
+  <meta property="og:description" content="我们从头训练 TabU，研究如何借助表中其他行的规律，预测同一个体尚未观测到的结果。">
   <meta property="og:url" content="https://research.wehub.us/tabu-lab/zh/">
+  <meta property="og:type" content="website">
   <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ResearchProject","name":"TabU-lab","description":"研究个体规律、表格恢复与预测。","url":"https://research.wehub.us/tabu-lab/zh/","codeRepository":"https://github.com/1587causalai/TabU-lab","parentOrganization":{"@type":"Organization","name":"WeHub Research","url":"https://research.wehub.us/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchProject", "name": "表格基础模型研究手记", "description": "我们从头训练 TabU，研究如何借助表中其他行的规律，预测同一个体尚未观测到的结果。", "url": "https://research.wehub.us/tabu-lab/zh/", "inLanguage": "zh-CN", "codeRepository": "https://github.com/1587causalai/TabU-lab", "parentOrganization": {"@type": "Organization", "name": "WeHub Research", "url": "https://research.wehub.us/"}}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../journal.css?v=20261220c">
+  <script defer src="../journal.js?v=20261220"></script>
 </head>
-<body data-site-version="tabu-lab-site-v20261024-retrospective" data-page-revision="tabu-lab-zh-home-v20261126.2">
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header" id="top">
-    <nav class="site-nav wrap" aria-label="主导航">
-      <a class="brand" href="./" aria-label="TabU-lab 中文首页">TabU-lab</a>
-      <div class="nav-links">
-        <a href="#current">当前研究</a>
-        <a href="#release">权重与评测</a>
-        <a href="#research-timeline">研究档案</a>
-        <a href="support/">支持研究</a>
-        <a class="language" href="../" lang="en" hreflang="en" aria-label="English">EN</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="wrap" id="main">
-    <section class="hero" aria-labelledby="mission">
-      <div>
-        <p class="eyebrow">TabU-lab · 表格基础模型开放研究</p>
-        <h1 id="mission">从表格数据里<br>学到个体规律</h1>
-        <p class="lede">TabU 是我们在研发的表格基础模型。我们想知道：除了从整张表学到共享规律，模型能不能结合每一行已有的信息，预测这个个体尚未观测到的结果？</p>
-        <div class="links hero-actions">
-          <a class="button primary" href="#current">看当前研究 ↓</a>
-          <a class="quiet-link" href="https://github.com/1587causalai/TabU-lab">GitHub ↗</a>
-        </div>
-      </div>
-      <figure class="diagram">
-        <svg viewBox="0 0 430 248" role="img" aria-labelledby="unit-cell-title" aria-describedby="unit-cell-description">
-          <title id="unit-cell-title">从表格观测到目标 Cell 的补全</title>
-          <desc id="unit-cell-description">示例表格有三个 Unit。B 的目标值缺失。B 从同一行的已观测单元格形成表征，在个体几何中靠近 A。当前行与相似个体的观测为估计缺失值提供证据。</desc>
-          <defs>
-            <marker id="diagram-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-              <path d="M0 0 7 3.5 0 7z" fill="#205644"/>
-            </marker>
-          </defs>
-          <text class="diagram-heading" x="10" y="21">已观测的表格</text>
-          <text class="diagram-heading" x="296" y="21">Unit 几何</text>
-
-          <rect x="10" y="36" width="250" height="32" fill="#e9efe5"/>
-          <rect x="10" y="103" width="250" height="35" fill="#e9efe5"/>
-          <rect x="10" y="36" width="250" height="137" rx="2" fill="none" stroke="#a6b3a8"/>
-          <path d="M10 68h250M10 103h250M10 138h250M73 36v137M135 36v137M197 36v137" stroke="#a6b3a8" fill="none"/>
-          <rect x="198" y="104" width="61" height="33" rx="2" fill="#fffef9" stroke="#205644" stroke-width="2" stroke-dasharray="4 3"/>
-          <g class="diagram-label" text-anchor="middle">
-            <text x="41" y="57">Unit</text><text x="104" y="57">特征 1</text>
-            <text x="166" y="57">特征 2</text><text x="228" y="57">目标</text>
-          </g>
-          <g class="diagram-number" text-anchor="middle">
-            <text x="41" y="90">A</text><text x="104" y="90">2.1</text><text x="166" y="90">0.8</text><text x="228" y="90">4.3</text>
-            <text x="41" y="125">B</text><text x="104" y="125">2.2</text><text x="166" y="125">0.7</text><text x="228" y="125">?</text>
-            <text x="41" y="160">C</text><text x="104" y="160">5.7</text><text x="166" y="160">1.8</text><text x="228" y="160">8.6</text>
-          </g>
-
-          <rect x="296" y="36" width="124" height="137" rx="2" stroke="#a6b3a8" fill="none"/>
-          <path d="M318 62v92h86" fill="none" stroke="#c6d0c4"/>
-          <path d="M344 113l20 19" stroke="#205644" stroke-width="1.6" stroke-dasharray="4 3"/>
-          <circle cx="344" cy="113" r="4.5" fill="#205644"/>
-          <circle cx="364" cy="132" r="5.5" fill="#fffef9" stroke="#205644" stroke-width="2"/>
-          <circle cx="397" cy="73" r="4.5" fill="#6d7e70"/>
-          <g class="diagram-number">
-            <text x="329" y="108">A</text><text x="374" y="139">B</text><text x="384" y="65">C</text>
-          </g>
-
-          <rect x="10" y="192" width="181" height="43" rx="2" fill="#e9efe5"/>
-          <text class="diagram-heading" x="101" y="219" text-anchor="middle">Cell 上下文</text>
-          <rect x="296" y="192" width="124" height="43" rx="2" fill="#e9efe5"/>
-          <text class="diagram-heading" x="358" y="219" text-anchor="middle">补全目标值</text>
-          <g fill="none" stroke="#205644" stroke-width="1.6" marker-end="url(#diagram-arrow)">
-            <path d="M264 84h28"/>
-            <path d="M101 176v13"/>
-            <path d="M194 213h99"/>
-            <path d="M358 176v13"/>
-          </g>
-        </svg>
-        <figcaption>由已观测的 Cell 构建 Unit 表征。当前行的上下文与相似 Unit 的观测共同为补全提供依据。</figcaption>
-      </figure>
-    </section>
-
-
-    <section class="home-section" id="current" aria-labelledby="current-heading">
-      <p class="eyebrow">当前研究 · V11.3</p>
-      <h2 id="current-heading">两项设计，哪些值得保留？</h2>
-      <p class="section-intro">V11 用当前表的有标签样本拟合共享预测，再借相似个体的残差为每一行做修正。V11.3 正在比较两项会影响训练成本和预测表现的设计。</p>
-      <article class="featured-note" id="v113-ablation">
-        <h3>参与度要不要学？辅助 Query 要不要留？</h3>
-        <dl class="evidence-summary">
-          <div>
-            <dt>目前观察到什么</dt>
-            <dd>几组现有训练的损失整体下降。比较第 900 步在 12 张真实开发表上的结果，分类和回归指标各有得失。</dd>
-          </div>
-          <div>
-            <dt>还不能下什么结论</dt>
-            <dd>训练设置并非完全一致，暂不能据此定默认架构。保留辅助 Query 和为它额外加损失，也是两个不同的决定。</dd>
-          </div>
-        </dl>
-        <a class="button primary" href="blog/v113-presence-aux-query-ablation/">读消融札记和两张训练曲线 →</a>
-      </article>
-      <aside class="evidence-context" id="v9-study" aria-labelledby="v9-study-heading">
-        <h3 id="v9-study-heading">为什么训练损失之外还要做评测？</h3>
-        <p>早期 V9 对照里，监控集的重构误差下降了 46%–53%，同一生成规律下的新噪声观测预测误差几乎没变。训练曲线可以看模型学没学动，预测有没有进步还得另外测。</p>
-        <a href="https://research.wehub.us/tabu-lab/zh/experiments/v9-reconstruction/">查看 V9 重构与留出结果 →</a>
-      </aside>
-    </section>
-
-    <section class="home-section" id="release" aria-labelledby="release-heading">
-      <p class="eyebrow">可复现产物</p>
-      <h2 id="release-heading">公开权重与评测</h2>
-      <p class="section-intro">已公开的是基于 Kumo Tabular Small 的 V10.4 CellRidge-1024 分类和回归推理权重，与上面的 V11.3 研究原型分开。增加支撑行改善了本地 Lite 结果，但仍低于 Kumo Small 公开默认配置。</p>
-      <div class="links release-links">
-        <a class="button" href="https://github.com/1587causalai/kumo-small-cellridge-1024/releases/tag/v1.0">下载权重 ↗</a>
-        <a class="quiet-link" href="https://github.com/1587causalai/kumo-small-cellridge-1024/blob/main/LITE.md">复现说明 ↗</a>
-        <a class="quiet-link" href="https://github.com/autogluon/tabarena/pull/735">TabArena 提交反馈 ↗</a>
-      </div>
-      <details class="archive-details">
-        <summary>展开本地评测数据</summary>
-          <table class="benchmark" aria-describedby="lite-scope">
-            <caption>TabArena-Lite · 51 个数据集的首个外层划分</caption>
-            <thead>
-              <tr><th scope="col">配置</th><th scope="col">本地对照 Elo</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">CellRidge · <span class="metric">512</span> 支撑行</th><td class="metric">987.5</td></tr>
-              <tr><th scope="row">CellRidge · <span class="metric">2,048</span> 支撑行</th><td class="metric">1,196.8</td></tr>
-              <tr><th scope="row">CellRidge · <span class="metric">8,192</span> 支撑行</th><td class="metric">1,297.6</td></tr>
-              <tr class="benchmark-baseline"><th scope="row">Kumo Small <small>外部基线 · 公开默认配置</small></th><td class="metric">1,836.8</td></tr>
-            </tbody>
-          </table>
-          <p class="benchmark-note" id="lite-scope">这些划分已用于开发选型。CellRidge 提交的默认上限为 <span class="metric">200,000</span> 行，尚无全量 Lite 结果。</p>
-      </details>
-    </section>
-
-    <section class="home-section" id="research-timeline" aria-labelledby="research-timeline-heading">
-      <p class="eyebrow">继续阅读</p>
-      <h2 id="research-timeline-heading">研究档案</h2>
-      <nav class="archive-index" aria-label="研究档案入口">
-        <a href="blog/"><strong>研究札记</strong><span>读我们如何选问题、做实验和修正判断 →</span></a>
-        <a id="ledger" href="experiments/#recent"><strong>实验记录</strong><span>查评测协议、对照和可复现结果 →</span></a>
-      </nav>
-      <details class="archive-details">
-        <summary>展开 2026 年研究历程</summary>
-      <ol class="research-timeline">
-        <li class="early-milestone">
-          <time datetime="2026-05">5 月</time>
-          <h3>从个体机制到稳健预测</h3>
-          <p>梳理 Causal Regression，追问能否从观测推断个体状态，再用它改善噪声下的回归预测。</p>
-          <a href="https://research.wehub.us/blog/hcgm/causal-regression/">因果回归研究 ↗</a>
-        </li>
-        <li class="early-milestone">
-          <time datetime="2026-06">6 月</time>
-          <h3>以 Unit 为建模起点</h3>
-          <p>《因果关系导论》借 DiscoSCM 等框架追问，什么时候可以用共享规律，什么时候要刻画个体差异。</p>
-          <a href="https://arxiv.org/abs/2401.15911">DiscoSCM 理论背景 ↗</a>
-        </li>
-        <li class="early-milestone">
-          <time datetime="2026-07">7 月</time>
-          <h3>探索表格基础模型</h3>
-          <p>调研 TabPFN、TabICL 和 LimiX 各自学到了什么，并在早期 TabUF 设计中探索如何用表格观测推断 Unit。</p>
-          <a href="https://wehub.us/gong/10-paper-portfolio/papers/p11-tabular-foundation-models/technical-articles/model-architecture/">TabUF 早期架构说明 ↗</a>
-        </li>
-        <li>
-          <time datetime="2026-08">8 月</time>
-          <h3>公开 Unit 理论预印本</h3>
-          <p>预印本从与同一个体关联的观测出发，讨论怎样学习个体规律。</p>
-          <a href="https://arxiv.org/abs/2608.25118v1">理论预印本 ↗</a>
-        </li>
-        <li>
-          <time datetime="2026-09">9 月</time>
-          <h3>让一个模型共学多张表</h3>
-          <p>TAR 用一个共享模型拟合 120 张固定合成表，留下训练行遮蔽评估的逐表轨迹。</p>
-          <a href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research/tar-shared-fit-20260907/README.md">TAR 拟合记录 ↗</a>
-        </li>
-        <li>
-          <time datetime="2026-10">10 月</time>
-          <h3>把重构与预测分开检验</h3>
-          <p>用对照实验追踪重构和定向加训，检验拟合收益能否迁移到新观测。</p>
-          <a href="https://research.wehub.us/tabu-lab/zh/blog/october-research-retrospective/">十月研究回顾 ↗</a>
-        </li>
-        <li id="recent">
-          <time datetime="2026-11">11 月</time>
-          <h3>记录评测条件与反馈</h3>
-          <p>归档公开权重、复现协议和 TabArena 提交反馈，为后续对照保留可核对的条件。</p>
-          <a class="quiet-link" href="#v11-roadmap">V11 原型短测 →</a>
-          <a class="quiet-link archive-link" href="experiments/#recent">全部实验记录 →</a>
-        </li>
-      </ol>
-        <article class="roadmap" id="v11-roadmap">
-          <h3>V11 原型短测</h3>
-          <p>完成 FP32 分类短测和分类／回归共享更新，验证了训练链路。</p>
-          <p><a href="https://github.com/1587causalai/TabU-lab/blob/main/README.md#v11-research-roadmap">查看 V11 原型短测 ↗</a></p>
-        </article>
-      </details>
-      <details class="archive-details" id="research-questions">
-        <summary>展开三条长期研究问题</summary>
-      <div class="open-questions" role="region" aria-labelledby="research-questions-heading">
-        <h3 id="research-questions-heading">三个待验证问题</h3>
-        <div class="question-grid">
-          <article class="question-card">
-            <h4>表征、重构与读出</h4>
-            <p>重构实验的三种读出在独立列上均落后于列均值基线。</p>
-            <p class="question-next"><strong>固定 Unit–Cell 表征，加入逐 Query 残差修正后，留出表预测能否优于共享 ridge？</strong></p>
-            <div class="links">
-              <a class="quiet-link" href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research-questions/README.md#表征重构与读出">读出验证方案 ↗</a>
-            </div>
-          </article>
-          <article class="question-card">
-            <h4>训练、适应与迁移</h4>
-            <p>早期多任务实验显示，任务顺序和回放会影响模型保留已学规律。</p>
-            <p class="question-next"><strong>在相同训练预算下，调整课程和回放能否缩小新世界的回归差距，同时保留已学规律上的表现？</strong></p>
-            <div class="links">
-              <a class="quiet-link" href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research-questions/README.md#训练适应与迁移">课程与回放方案 ↗</a>
-              <a class="quiet-link" href="https://research.wehub.us/tabu-lab/zh/experiments/v82-learning-ladder/">早期学习实验 →</a>
-            </div>
-          </article>
-          <article class="question-card">
-            <h4>上下文规模、效率与评测</h4>
-            <p>固定权重时，支撑行从 2,048 增至 8,192，总推理耗时约为原来的 3.5 倍。</p>
-            <p class="question-next"><strong>固定权重和支撑行预算，按 Query 选行能否比等量随机选行更准？</strong></p>
-            <div class="links">
-              <a class="quiet-link" href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research-questions/README.md#上下文规模效率与评测">选行验证方案 ↗</a>
-              <a class="quiet-link" href="https://github.com/1587causalai/kumo-small-cellridge-1024/blob/main/support-8192/README.md">支撑行规模对照 ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-      </details>
-    </section>
-
-  </main>
-
-  <footer class="site-footer" id="support">
-    <div class="wrap" id="join">
-      <p id="lanes">欢迎复现实验和提供算力。<a id="protocol" href="support/">支持研究</a></p>
-      <div class="links">
-        <a href="https://github.com/1587causalai/TabU-lab">GitHub</a>
-        <span>龚鹤扬 · <a href="https://research.wehub.us/">WeHub Research</a></span>
-      </div>
-    </div>
-  </footer>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-zh-CN-home-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="./"><img src="../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">表格基础模型研究手记</span>
+    <div class="nav"><a href="#current">近期研究</a><a href="#training">训练曲线</a><a href="./blog/">研究手记</a><a href="#research-timeline">档案</a></div>
+    <a class="language" href="../" hreflang="en" lang="en">EN</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><section class="feature" id="current">
+        <div class="opening"><p class="kicker" id="current-heading">个体响应 <span>·</span> 2026.12.16</p>
+        <h1>起点不同，<br>反应就不同吗？</h1>
+        <p>假设两个人的成绩相差十分，多练一小时都能提高两分。我们用合成数据模拟了这种情形。模型常把起点的差距误当成进步幅度的差距。</p>
+        <a class="action" href="./blog/individual-response/">读这次实验 <span aria-hidden="true">→</span></a></div>
+        <figure class="dots" data-switch><div class="fighead"><h3>误报的场景数</h3><div class="choices" role="group" aria-label="选择样本" hidden><button type="button" aria-pressed="true">首批</button><button type="button" aria-pressed="false">复测</button></div></div><div data-view><span class="fallback">首批</span><div class="sample"><div>原始预测<b>20<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sample"><div>扣除个人基线后<b>5<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="transition">消除 16 次误报，新增 1 次，另有 4 次仍然误报。</p></div><div data-view><span class="fallback">复测</span><div class="sample"><div>原始预测<b>19<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sample"><div>扣除个人基线后<b>4<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="transition">消除 17 次误报，新增 2 次，另有 2 次仍然误报。</p></div><figcaption>每个点代表一个合成场景。橙色表示误报，上下位置对应。</figcaption></figure></section>
+        <div class="paper">
+        <section class="chapter" id="mission"><h2>我们走到了哪里</h2>
+        <p>我们从头训练 TabU，研究如何借助表中其他行的规律，预测同一个体尚未观测到的结果。</p>
+        <p>12 月，我们发现 TabU V23 还没训练，就能利用当前表中已有的答案做预测。在 8 张反复查看过的回归表上，它的平均 R² 从训练前的 0.7218 提高到第 384 步的 0.7362。</p>
+        <p>这让我们开始追问，模型从过去的训练中学到了什么，又从眼前这张表里学到了什么？要回答它，得先测清楚<a href="./blog/before-training/">训练前的起点</a>。</p></section>
+        <section class="chapter scale" id="training"><div><p class="kicker">训练规模 <span>·</span> 2026.12.14</p>
+        <h2>再训 4,096 步，还能提高多少？</h2><p>从 4,096 步到 16,384 步，三条训练曲线的终点都比起点高。只看最后一段，结论就分开了。</p>
+        <p class="fine">每张表最多用 512 行作参照，单次推理。三组表均已反复查看，名称中的 Blind 不代表新盲测。</p>
+        <a class="action" href="./blog/training-curves/">读训练记录 <span aria-hidden="true">→</span></a></div><figure class="curves" data-switch><div class="fighead"><h3>平均 R²</h3><div class="choices" role="group" aria-label="评测面板" hidden><button type="button" aria-pressed="true">Dev48</button><button type="button" aria-pressed="false">Blind20</button><button type="button" aria-pressed="false">Blind30-v2</button></div></div><div class="key"><span class="line0">TabSil FULL</span><span class="line1">Kumo Small</span><span class="line2">Lattice FULL</span></div><div data-view><span class="fallback">Dev48</span><svg viewBox="0 0 526 218" aria-hidden="true"><path class="grid" d="M56 178.00h440"/><text x="48" y="183.00" text-anchor="end">0.700</text><path class="grid" d="M56 145.60h440"/><text x="48" y="150.60" text-anchor="end">0.705</text><path class="grid" d="M56 113.20h440"/><text x="48" y="118.20" text-anchor="end">0.710</text><path class="grid" d="M56 80.80h440"/><text x="48" y="85.80" text-anchor="end">0.715</text><path class="grid" d="M56 48.40h440"/><text x="48" y="53.40" text-anchor="end">0.720</text><path class="grid" d="M56 16.00h440"/><text x="48" y="21.00" text-anchor="end">0.725</text><text x="56.00" y="204" text-anchor="middle">4,096</text><text x="129.33" y="204" text-anchor="middle">6,144</text><text x="202.67" y="204" text-anchor="middle">8,192</text><text x="349.33" y="204" text-anchor="middle">12,288</text><text x="496.00" y="204" text-anchor="middle">16,384</text><g class="line0"><polyline points="56.00,106.72 129.33,100.24 202.67,77.56 349.33,31.55 496.00,27.66"/><g transform="translate(56.00 106.72)"><circle r="4"/></g><g transform="translate(129.33 100.24)"><circle r="4"/></g><g transform="translate(202.67 77.56)"><circle r="4"/></g><g transform="translate(349.33 31.55)"><circle r="4"/></g><g transform="translate(496.00 27.66)"><circle r="4"/></g></g><g class="line1"><polyline points="56.00,115.79 129.33,141.71 202.67,103.48 349.33,78.86 496.00,48.40"/><g transform="translate(56.00 115.79)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(129.33 141.71)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(202.67 103.48)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(349.33 78.86)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(496.00 48.40)"><path d="M-4 -4h8v8h-8Z"/></g></g><g class="line2"><polyline points="56.00,163.74 129.33,159.86 202.67,166.34 349.33,118.38 496.00,130.05"/><g transform="translate(56.00 163.74)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(129.33 159.86)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(202.67 166.34)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(349.33 118.38)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(496.00 130.05)"><path d="M0 -5L5 4H-5Z"/></g></g></svg><figcaption>横轴为训练步数。Dev48 共 12 张回归表。纵轴范围随面板变化。</figcaption><details><summary>查看逐步数值</summary><div class="scroll"><table><caption>Dev48 · 平均 R²</caption><thead><tr><th scope="col">步数</th><th scope="col">TabSil FULL</th><th scope="col">Kumo Small</th><th scope="col">Lattice FULL</th></tr></thead><tbody><tr><th scope="row">4,096</th><td>0.7110</td><td>0.7096</td><td>0.7022</td></tr><tr><th scope="row">6,144</th><td>0.7120</td><td>0.7056</td><td>0.7028</td></tr><tr><th scope="row">8,192</th><td>0.7155</td><td>0.7115</td><td>0.7018</td></tr><tr><th scope="row">12,288</th><td>0.7226</td><td>0.7153</td><td>0.7092</td></tr><tr><th scope="row">16,384</th><td>0.7232</td><td>0.7200</td><td>0.7074</td></tr></tbody></table></div></details></div><div data-view><span class="fallback">Blind20</span><svg viewBox="0 0 526 218" aria-hidden="true"><path class="grid" d="M56 178.00h440"/><text x="48" y="183.00" text-anchor="end">0.750</text><path class="grid" d="M56 137.50h440"/><text x="48" y="142.50" text-anchor="end">0.760</text><path class="grid" d="M56 97.00h440"/><text x="48" y="102.00" text-anchor="end">0.770</text><path class="grid" d="M56 56.50h440"/><text x="48" y="61.50" text-anchor="end">0.780</text><path class="grid" d="M56 16.00h440"/><text x="48" y="21.00" text-anchor="end">0.790</text><text x="56.00" y="204" text-anchor="middle">4,096</text><text x="129.33" y="204" text-anchor="middle">6,144</text><text x="202.67" y="204" text-anchor="middle">8,192</text><text x="349.33" y="204" text-anchor="middle">12,288</text><text x="496.00" y="204" text-anchor="middle">16,384</text><g class="line0"><polyline points="56.00,118.46 129.33,99.84 202.67,104.70 349.33,62.98 496.00,37.06"/><g transform="translate(56.00 118.46)"><circle r="4"/></g><g transform="translate(129.33 99.84)"><circle r="4"/></g><g transform="translate(202.67 104.70)"><circle r="4"/></g><g transform="translate(349.33 62.98)"><circle r="4"/></g><g transform="translate(496.00 37.06)"><circle r="4"/></g></g><g class="line1"><polyline points="56.00,173.95 129.33,146.81 202.67,82.83 349.33,44.35 496.00,52.05"/><g transform="translate(56.00 173.95)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(129.33 146.81)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(202.67 82.83)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(349.33 44.35)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(496.00 52.05)"><path d="M-4 -4h8v8h-8Z"/></g></g><g class="line2"><polyline points="56.00,133.05 129.33,113.20 202.67,62.17 349.33,53.26 496.00,57.31"/><g transform="translate(56.00 133.05)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(129.33 113.20)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(202.67 62.17)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(349.33 53.26)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(496.00 57.31)"><path d="M0 -5L5 4H-5Z"/></g></g></svg><figcaption>横轴为训练步数。Blind20 共 8 张回归表。纵轴范围随面板变化。</figcaption><details><summary>查看逐步数值</summary><div class="scroll"><table><caption>Blind20 · 平均 R²</caption><thead><tr><th scope="col">步数</th><th scope="col">TabSil FULL</th><th scope="col">Kumo Small</th><th scope="col">Lattice FULL</th></tr></thead><tbody><tr><th scope="row">4,096</th><td>0.7647</td><td>0.7510</td><td>0.7611</td></tr><tr><th scope="row">6,144</th><td>0.7693</td><td>0.7577</td><td>0.7660</td></tr><tr><th scope="row">8,192</th><td>0.7681</td><td>0.7735</td><td>0.7786</td></tr><tr><th scope="row">12,288</th><td>0.7784</td><td>0.7830</td><td>0.7808</td></tr><tr><th scope="row">16,384</th><td>0.7848</td><td>0.7811</td><td>0.7798</td></tr></tbody></table></div></details></div><div data-view><span class="fallback">Blind30-v2</span><svg viewBox="0 0 526 218" aria-hidden="true"><path class="grid" d="M56 178.00h440"/><text x="48" y="183.00" text-anchor="end">0.710</text><path class="grid" d="M56 137.50h440"/><text x="48" y="142.50" text-anchor="end">0.725</text><path class="grid" d="M56 97.00h440"/><text x="48" y="102.00" text-anchor="end">0.740</text><path class="grid" d="M56 56.50h440"/><text x="48" y="61.50" text-anchor="end">0.755</text><path class="grid" d="M56 16.00h440"/><text x="48" y="21.00" text-anchor="end">0.770</text><text x="56.00" y="204" text-anchor="middle">4,096</text><text x="129.33" y="204" text-anchor="middle">6,144</text><text x="202.67" y="204" text-anchor="middle">8,192</text><text x="349.33" y="204" text-anchor="middle">12,288</text><text x="496.00" y="204" text-anchor="middle">16,384</text><g class="line0"><polyline points="56.00,75.40 129.33,67.84 202.67,77.29 349.33,37.33 496.00,18.16"/><g transform="translate(56.00 75.40)"><circle r="4"/></g><g transform="translate(129.33 67.84)"><circle r="4"/></g><g transform="translate(202.67 77.29)"><circle r="4"/></g><g transform="translate(349.33 37.33)"><circle r="4"/></g><g transform="translate(496.00 18.16)"><circle r="4"/></g></g><g class="line1"><polyline points="56.00,162.07 129.33,135.07 202.67,102.40 349.33,52.18 496.00,51.64"/><g transform="translate(56.00 162.07)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(129.33 135.07)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(202.67 102.40)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(349.33 52.18)"><path d="M-4 -4h8v8h-8Z"/></g><g transform="translate(496.00 51.64)"><path d="M-4 -4h8v8h-8Z"/></g></g><g class="line2"><polyline points="56.00,126.16 129.33,110.50 202.67,72.43 349.33,46.24 496.00,49.75"/><g transform="translate(56.00 126.16)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(129.33 110.50)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(202.67 72.43)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(349.33 46.24)"><path d="M0 -5L5 4H-5Z"/></g><g transform="translate(496.00 49.75)"><path d="M0 -5L5 4H-5Z"/></g></g></svg><figcaption>横轴为训练步数。Blind30-v2 共 11 张回归表。纵轴范围随面板变化。</figcaption><details><summary>查看逐步数值</summary><div class="scroll"><table><caption>Blind30-v2 · 平均 R²</caption><thead><tr><th scope="col">步数</th><th scope="col">TabSil FULL</th><th scope="col">Kumo Small</th><th scope="col">Lattice FULL</th></tr></thead><tbody><tr><th scope="row">4,096</th><td>0.7480</td><td>0.7159</td><td>0.7292</td></tr><tr><th scope="row">6,144</th><td>0.7508</td><td>0.7259</td><td>0.7350</td></tr><tr><th scope="row">8,192</th><td>0.7473</td><td>0.7380</td><td>0.7491</td></tr><tr><th scope="row">12,288</th><td>0.7621</td><td>0.7566</td><td>0.7588</td></tr><tr><th scope="row">16,384</th><td>0.7692</td><td>0.7568</td><td>0.7575</td></tr></tbody></table></div></details></div></figure></section>
+        <section class="chapter" id="recent"><div class="sectionhead"><h2>近期手记</h2><a class="action" href="./blog/">全部手记 <span aria-hidden="true">→</span></a></div>
+        <ul class="entries"><li><time datetime="2026-12-14">2026-12-14</time>
+        <div><h3><a href="./blog/shared-budget/">分类和回归，该共用一个模型吗？</a></h3>
+        <p>同一份权重既能预测房价，也能判断类别。为了学会第二种任务，模型少看了一半回归表。这笔账该怎么算？</p></div><span aria-hidden="true">↗</span></li><li><time datetime="2026-12-13">2026-12-13</time>
+        <div><h3><a href="./blog/categorical-columns/">换合成数据之前，先查一列是怎么读的</a></h3>
+        <p>同一个开关让购物数据的预测更准，却让房价预测更差。把所有表取平均，这件事几乎看不出来。</p></div><span aria-hidden="true">↗</span></li><li><time datetime="2026-12-11">2026-12-11</time>
+        <div><h3><a href="./blog/before-training/">还没训练，模型为什么已经会预测？</a></h3>
+        <p>从 V11.3 到 V23，我们把同一个问题反过来问。知道了训练后能得几分，还得知道开始前能得几分。</p></div><span aria-hidden="true">↗</span></li></ul></section><section id="research-focus" class="chapter">
+        <h2 id="research-focus-heading">一行数据能告诉我们多少？</h2>
+        <div class="example">
+        <div><p>想象一张只记录了三个人的表。B 和 A 的两个特征很接近，B 的结果会不会也接近 4.3？</p>
+        <p>两个人可能起点相同，变化规律却相反。我们想让模型既能借用其他行的线索，又能从一个人的多次记录中分辨他自己的规律。</p></div>
+        <div class="scroll"><table><caption>示例数据</caption><thead><tr><th scope="col">个体</th><th scope="col">特征 1</th><th scope="col">特征 2</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">A</th><td>2.1</td><td>0.8</td><td>4.3</td></tr><tr><th scope="row">B</th><td>2.2</td><td>0.7</td><td><strong>?</strong></td></tr><tr><th scope="row">C</th><td>5.7</td><td>1.8</td><td>8.6</td></tr></tbody></table></div></div>
+        <details id="research-questions"><summary id="research-questions-heading">三条长期研究问题</summary>
+        <ul class="questions"><li><a href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research-questions/README.md#表征重构与读出">表征与读出</a> · 给定同一份表征，为每条查询单独修正残差，能超过共享的岭回归吗？</li>
+        <li><a href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research-questions/README.md#训练适应与迁移">训练与迁移</a> · 调整任务顺序，回放旧例子，能让模型学会新规律又保住旧知识吗？</li>
+        <li><a href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research-questions/README.md#上下文规模效率与评测">上下文与效率</a> · 给定相同的行数，为每条查询挑选参照行，能比随机选行更准吗？</li></ul>
+        <p><a href="https://wehub.us/gong/tabular-foundation-models/model-atlas/encoding-guide/">数值编码示例</a> · <a href="https://wehub.us/gong/tabular-foundation-models/development-system/evaluation-and-generalization/#generalization">泛化检验</a></p>
+        </details></section><section id="research-timeline" class="chapter">
+        <div class="sectionhead"><h2 id="research-timeline-heading">研究档案</h2><div class="resources" id="ledger">
+          <a href="./blog/">全部手记 ↗</a>
+          <a href="https://research.wehub.us/tabu-lab/zh/experiments/">实验记录 ↗</a>
+          <a href="../december-2026.json">本期数据 ↓</a>
+          <a href="https://research.wehub.us/tabu-lab/models/">模型目录 ↗</a>
+        </div></div>
+        <div class="past"><div id="v113-ablation"><a href="https://research.wehub.us/tabu-lab/zh/blog/v113-presence-aux-query-ablation/#checkpoint-inference">同一份权重，15 胜、22 胜、24 胜 ↗</a>
+        <p>在同一批 46 张开发表上，对照 XGBoost，逐项改变推理方法。</p></div>
+        <div id="v9-study"><a href="https://research.wehub.us/tabu-lab/zh/experiments/v9-reconstruction/">重构误差减半，新观测风险几乎没变 ↗</a>
+        <p>V9 在旧记录上拟合得更好，预测同一个体的新观测却几乎没有改善。</p></div></div>
+        <details><summary>2026 年研究历程与复现实验资料</summary>
+        <ul class="earlier">
+        <li><time>05 – 06</time><div><a href="https://research.wehub.us/blog/hcgm/causal-regression/">从因果回归出发</a> · <a href="https://arxiv.org/abs/2401.15911">DiscoSCM</a></div></li>
+        <li><time>07 – 08</time><div><a href="https://wehub.us/gong/10-paper-portfolio/papers/p11-tabular-foundation-models/technical-articles/model-architecture/">早期 TabUF 设计</a> · <a href="https://arxiv.org/abs/2608.25118v1">个体建模预印本</a></div></li>
+        <li><time>09</time><div><a href="https://github.com/1587causalai/TabU-lab/blob/main/docs/research/tar-shared-fit-20260907/README.md">TAR 共学 120 张合成表</a> · <a href="https://github.com/1587causalai/TabU-lab/blob/main/docs/tutorials/table-restoration.md">表格恢复教程</a></div></li>
+        <li><time>10</time><div><a id="review-20261029" href="https://research.wehub.us/tabu-lab/zh/experiments/research-update-20261029/">准确率与成本</a> · <a id="speed-milestone-20261029" href="https://research.wehub.us/tabu-lab/zh/blog/speed-bottleneck-breakthrough-20261029/">训练速度</a></div></li>
+        <li id="release"><time>11</time><div id="release-heading"><a id="lite-scope" href="https://research.wehub.us/tabu-lab/zh/experiments/#v104-support-8192">V10.4 支撑行数对照</a> · <a href="https://github.com/1587causalai/kumo-small-cellridge-1024#readme">权重与复现</a> · <a href="https://github.com/autogluon/tabarena/pull/735">提交记录</a> · <a id="v11-roadmap" href="https://github.com/1587causalai/TabU-lab/blob/main/README.md#v11-research-roadmap">V11 原型</a> · <a href="https://github.com/1587causalai/TabU-lab/blob/main/experiments/v11.6.0/README.md">V11.6.0 Algorithm A</a></div></li>
+        <li><time>12</time><a href="./blog/before-training/">追问训练前的起点</a></li>
+        </ul></details>
+        <p id="field-reading"><a href="https://tabular.wehub.us/#reading">表格基础模型指南</a> · <a href="https://wehub.us/gong/tabular-foundation-models/model-atlas/">模型图谱</a> · <a href="https://wehub.us/gong/tabular-foundation-models/development-system/">研发体系</a> · <a href="https://research.wehub.us/scan/tfm/">领域雷达周报</a> · <a href="https://muse.ai/s/biao-ge-ji-chu-mo-xing-zhi-shi-shu-niu-bxn72xfffwxkxgp/0CbBgcwqHB7XSyV3l0RBqGeuYp1FJP2Fb_pMO583xQ0">资料精选</a></p>
+        </section></div></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">欢迎复现实验、提供算力或提出新问题。</span>
+  <a id="protocol" href="https://research.wehub.us/tabu-lab/zh/support/">支持研究 ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../agent.json">项目数据</a> · 龚鹤扬 · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
 </body>
 </html>

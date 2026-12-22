@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>换合成数据之前，先查一列是怎么读的 · TabU-lab</title>
+  <meta name="description" content="同一个开关让购物数据的预测更准，却让房价预测更差。把所有表取平均，这件事几乎看不出来。">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/zh/blog/categorical-columns/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/categorical-columns/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/categorical-columns/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/categorical-columns/">
+  <link rel="icon" href="../../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="换合成数据之前，先查一列是怎么读的 · TabU-lab">
+  <meta property="og:description" content="同一个开关让购物数据的预测更准，却让房价预测更差。把所有表取平均，这件事几乎看不出来。">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/zh/blog/categorical-columns/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "换合成数据之前，先查一列是怎么读的", "description": "同一个开关让购物数据的预测更准，却让房价预测更差。把所有表取平均，这件事几乎看不出来。", "url": "https://research.wehub.us/tabu-lab/zh/blog/categorical-columns/", "inLanguage": "zh-CN"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../../journal.css?v=20261220c">
+  <script defer src="../../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-zh-CN-categorical-columns-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="../../"><img src="../../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">表格基础模型研究手记</span>
+    <div class="nav"><a href="../../#current">近期研究</a><a href="../../#training">训练曲线</a><a href="../../blog/">研究手记</a><a href="../../#research-timeline">档案</a></div>
+    <a class="language" href="../../../blog/categorical-columns/" hreflang="en" lang="en">EN</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← 研究手记</a>
+        <p class="kicker">数据与评测 <span>·</span> 2026-12-13</p><h1>换合成数据之前，先查一列是怎么读的</h1><p class="lead">同一个开关让购物数据的预测更准，却让房价预测更差。把所有表取平均，这件事几乎看不出来。</p>
+<h2>数字 3 是数量，还是类别？</h2>
+<p>如果 3 代表街区编号，编号相邻的两个街区未必挨在一起。Lattice 的编码器可以接收一份标记，说明哪些列是类别。复查时我们发现，这批从头训练的模型在训练时没有收到标记，评测时却收到了。于是，评测会用到训练时没有学过的类别编码参数。</p>
+<p>我们冻结第 12,288 步的 Lattice FULL，在评测时只关掉传给编码器的类别标记。类别到数字的映射、其他预处理和随机种子保持原样。纯数值表的得分完全没变。Dev48 回归均值只从 0.7092 变到 0.7137。</p><div class="scroll"><table><caption>三张含类别列的表，单表 R²</caption><thead><tr><th scope="col">表</th><th scope="col">标记开启</th><th scope="col">标记关闭</th></tr></thead><tbody><tr><th scope="row">Diamonds</th><td>0.8968</td><td>0.9312</td></tr><tr><th scope="row">Black Friday</th><td>0.4019</td><td>0.4457</td></tr><tr><th scope="row">Ames Housing</th><td>0.8428</td><td>0.7587</td></tr></tbody></table></div>
+<h2>表与表之间的差别更大</h2>
+<p>Black Friday 和 Ames Housing 都在 Blind30-v2 里。一张提高约 0.044，另一张下降约 0.084。同一面板的平均 R² 却只从 0.7588 变到 0.7580。只看平均数，很容易把评测流程造成的差异算在模型头上。</p>
+<h2>合成表该怎样生成？</h2>
+<p>如果训练中的表过于容易，模型在真实表上就可能低估噪声。要检验这个猜想，我们想固定模型、优化器、表数和类别处理，只改变合成表的生成方式，再分别看噪声强弱不同的表。这次复查还无法回答数据和架构哪一个更重要。</p><p><a class="action" href="../../blog/training-curves/">对照原评测设置下的训练曲线 <span aria-hidden="true">→</span></a></p><aside><strong>实验范围</strong><p>按表计算 R² 再取均值，越高越好。Dev48、Blind20、Blind30-v2 的回归子集分别有 12、8、11 张表。三个本地面板都已反复查看，不能用来宣称新盲测表现或 TabArena 排名。 每张表最多 512 行参照，单成员，CPU FP32。</p>
+        <a href="../../../december-2026.json">查看汇总数据与原始记录校验值 ↓</a></aside>
+        <nav class="next">接着读<a class="action" href="../../blog/before-training/">还没训练，模型为什么已经会预测？ <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">欢迎复现实验、提供算力或提出新问题。</span>
+  <a id="protocol" href="https://research.wehub.us/tabu-lab/zh/support/">支持研究 ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../../agent.json">项目数据</a> · 龚鹤扬 · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

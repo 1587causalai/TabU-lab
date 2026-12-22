@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Different starting points, different responses? · TabU-lab</title>
+  <meta name="description" content="Two students start ten points apart. An extra hour of practice gives each of them two points. Can a model tell the initial gap apart from the effect of practice?">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/blog/individual-response/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/individual-response/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/individual-response/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/individual-response/">
+  <link rel="icon" href="../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Different starting points, different responses? · TabU-lab">
+  <meta property="og:description" content="Two students start ten points apart. An extra hour of practice gives each of them two points. Can a model tell the initial gap apart from the effect of practice?">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/blog/individual-response/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Different starting points, different responses?", "description": "Two students start ten points apart. An extra hour of practice gives each of them two points. Can a model tell the initial gap apart from the effect of practice?", "url": "https://research.wehub.us/tabu-lab/blog/individual-response/", "inLanguage": "en"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../journal.css?v=20261220c">
+  <script defer src="../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-en-individual-response-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="../../"><img src="../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">Tabular foundation model notebook</span>
+    <div class="nav"><a href="../../#current">Latest</a><a href="../../#training">Curves</a><a href="../../blog/">Research notes</a><a href="../../#research-timeline">Archive</a></div>
+    <a class="language" href="../../zh/blog/individual-response/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="Toggle theme"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← Research notes</a>
+        <p class="kicker">Individual responses <span>·</span> 2026-12-16</p><h1>Different starting points, different responses?</h1><p class="lead">Two students start ten points apart. An extra hour of practice gives each of them two points. Can a model tell the initial gap apart from the effect of practice?</p>
+<h2>Two parallel lines</h2>
+<p>The students are an illustration. In the experiment we generated records for two people using lines with different intercepts and the same slope. We moved both people the same distance from the same starting condition. Their predicted outcomes could be far apart, but the difference between their changes should be zero.</p>
+<p>We froze TabU V15a at step 128. We swapped the histories that carried information about slopes, keeping identities, baseline evidence and test conditions fixed. If the absolute gap between the two predicted changes exceeded 20% of the absolute step size in either version, we counted a false positive. Each of the 32 synthetic cases in a batch counted at most once.</p><figure class="dots" data-switch><div class="fighead"><h3>False positives</h3><div class="choices" role="group" aria-label="Sample" hidden><button type="button" aria-pressed="true">First batch</button><button type="button" aria-pressed="false">Replication</button></div></div><div data-view><span class="fallback">First batch</span><div class="sample"><div>Original<b>20<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sample"><div>After centering<b>5<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="transition">16 corrected, 1 new and 4 persistent false positives.</p></div><div data-view><span class="fallback">Replication</span><div class="sample"><div>Original<b>19<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sample"><div>After centering<b>4<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="transition">17 corrected, 2 new and 2 persistent false positives.</p></div><figcaption>Each dot is a synthetic case. Orange marks a false positive. The same case occupies the same position in both grids.</figcaption></figure>
+<h2>Subtracting a personal baseline</h2>
+<p>Each person has two observed records at the starting condition, with another variable set to −1 and +1. Their average gives the personal baseline by construction. We subtracted it from the observed targets, fitted the final predictor to the deviations and added the baseline back. The added constant cancels when we take the difference. Refitting the predictor, including its normalization, is what can change the response.</p>
+<p>In the first batch we removed 16 of the original 20 false positives and introduced one. We fixed the procedure and changed the random seed of the same generator. False positives fell from 19 to four in the second batch, including two new ones.</p>
+<h2>What if the slopes really do differ?</h2>
+<p>In two more sets of 32 cases the slopes had opposite signs. Both methods got the ordering and the direction of transfer right in every case, before and after the swap. Yet in the second batch the true gap in changes averaged 2.398 in absolute value. The centered predictor recovered only 0.954.</p><div class="scroll"><table><caption>Mean absolute error of the response gap for opposite slopes, lower is better</caption><thead><tr><th scope="col">Batch</th><th scope="col">Original</th><th scope="col">Centered</th></tr></thead><tbody><tr><th scope="row">First batch</th><td>1.44439</td><td>1.43320</td></tr><tr><th scope="row">Replication</th><td>1.44123</td><td>1.44459</td></tr></tbody></table></div>
+<p>We had required fewer false positives with no increase in error on genuinely different responses. The second condition failed in the replication. The small increase alone tells us little about the population effect. We are keeping the method as a candidate and want to test it when paired baseline records are missing.</p>
+<h2>16 December · Where were the observations made?</h2>
+<p>We revisited saved predictions from the first batch at 1/32 of the original step size, using the original predictor alone. When the two histories covered matching conditions, we counted one false positive in 16 cases. When the conditions were offset, we counted 13 in 16. Other differences between the groups could matter. A cleaner test would vary only the observation locations for the same pair. These noise-free synthetic cases tell us little about performance in real populations.</p><aside><strong>Scope</strong><p>Frozen V15a at step 128. Noise-free synthetic data from one generator with seeds 20261208 and 20261209.</p>
+        <a href="../../december-2026.json">Summary data and source hashes ↓</a></aside>
+        <nav class="next">Read next<a class="action" href="../../blog/training-curves/">What do another 4,096 steps buy? <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">We welcome replications, computing support and new questions.</span>
+  <a id="protocol" href="https://github.com/1587causalai/TabU-lab/issues/new">Get involved ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../agent.json">Project data</a> · Heyang Gong · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>还没训练，模型为什么已经会预测？ · TabU-lab</title>
+  <meta name="description" content="从 V11.3 到 V23，我们把同一个问题反过来问。知道了训练后能得几分，还得知道开始前能得几分。">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/zh/blog/before-training/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/before-training/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/before-training/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/before-training/">
+  <link rel="icon" href="../../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="还没训练，模型为什么已经会预测？ · TabU-lab">
+  <meta property="og:description" content="从 V11.3 到 V23，我们把同一个问题反过来问。知道了训练后能得几分，还得知道开始前能得几分。">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/zh/blog/before-training/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "还没训练，模型为什么已经会预测？", "description": "从 V11.3 到 V23，我们把同一个问题反过来问。知道了训练后能得几分，还得知道开始前能得几分。", "url": "https://research.wehub.us/tabu-lab/zh/blog/before-training/", "inLanguage": "zh-CN"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../../journal.css?v=20261220c">
+  <script defer src="../../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-zh-CN-before-training-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="../../"><img src="../../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">表格基础模型研究手记</span>
+    <div class="nav"><a href="../../#current">近期研究</a><a href="../../#training">训练曲线</a><a href="../../blog/">研究手记</a><a href="../../#research-timeline">档案</a></div>
+    <a class="language" href="../../../blog/before-training/" hreflang="en" lang="en">EN</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← 研究手记</a>
+        <p class="kicker">V11.3 → V23 <span>·</span> 2026-12-11</p><h1>还没训练，模型为什么已经会预测？</h1><p class="lead">从 V11.3 到 V23，我们把同一个问题反过来问。知道了训练后能得几分，还得知道开始前能得几分。</p>
+<h2>先固定权重</h2>
+<p>11 月的 V11.3 实验把同一份权重放到 46 张开发表上，与 XGBoost 逐表比较。单次推理赢 15 张，八次集成赢 22 张，沿用集成输出再调分类温度后赢 24 张。训练没有变，预测方法就能改变胜负。这里的胜场只属于那批表和那套规则。</p>
+<p>12 月的 V23 让我们从另一端看这个问题。只要给出有答案的参照行，模型即使没做过一次参数更新，也可以利用原始特征寻找相似样本，并在参照行内部轮流留出一行来选预测方法。零步的时候，它就已经用上了当前表的信息。</p><div class="scroll"><table><caption>V23 回归平均 R²，按参照行留一法选择读出</caption><thead><tr><th scope="col">步数与权重</th><th scope="col">Dev48</th><th scope="col">Blind20</th></tr></thead><tbody><tr><th scope="row">0 · 初始化</th><td>0.6933</td><td>0.7218</td></tr><tr><th scope="row">128 · EMA</th><td>0.7020</td><td>0.7331</td></tr><tr><th scope="row">256 · EMA</th><td>0.6982</td><td>0.7365</td></tr><tr><th scope="row">384 · EMA</th><td>0.6997</td><td>0.7362</td></tr></tbody></table></div>
+<h2>训练增加了什么？</h2>
+<p>在 Blind20 的 8 张回归表上，初始化模型的平均 R² 是 0.7218。第 384 步用指数移动平均权重得到 0.7362，相差 0.0144。Dev48 上最高的已列分数出现在第 128 步。两组都曾反复查看，我们不能取各自最好的那一步来预报新表的成绩。</p>
+<p>零步分数来自初始化模型和整套预测流程。要辨认预训练到底教会了模型什么，可以把参照行、待预测行和最后的预测方法全部固定，分别输入原始特征、随机初始化的表征和训练后的表征。这样才有机会分开当前表提供的线索和从别的表带来的经验。</p><p><a class="action" href="https://research.wehub.us/tabu-lab/zh/blog/v113-presence-aux-query-ablation/#checkpoint-inference">回看 V11.3 的逐表对照 <span aria-hidden="true">→</span></a></p><aside><strong>实验范围</strong><p>按表计算 R² 再取均值，越高越好。Dev48、Blind20、Blind30-v2 的回归子集分别有 12、8、11 张表。三个本地面板都已反复查看，不能用来宣称新盲测表现或 TabArena 排名。</p>
+        <a href="../../../december-2026.json">查看汇总数据与原始记录校验值 ↓</a></aside>
+        <nav class="next">接着读<a class="action" href="../../blog/individual-response/">起点不同，反应就不同吗？ <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">欢迎复现实验、提供算力或提出新问题。</span>
+  <a id="protocol" href="https://research.wehub.us/tabu-lab/zh/support/">支持研究 ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../../agent.json">项目数据</a> · 龚鹤扬 · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

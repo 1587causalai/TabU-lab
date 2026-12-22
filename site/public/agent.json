@@ -14,12 +14,31 @@
   "purpose": "Investigate whether reconstructing available table evidence learns useful unit-specific relationships and representations that transfer across tables, while producing reusable open research software.",
   "status": {
     "phase": "active_experimental_research",
-    "updated_at": "2026-09-16",
+    "updated_at": "2026-12-20",
+    "retrospective_summary_count": 5,
+    "evidence_through": "2026-12-16",
+    "public_experiments": "https://research.wehub.us/tabu-lab/experiments/",
+    "summary_data": "https://research.wehub.us/tabu-lab/experiments/summary-data.json",
+    "model_atlas": "https://wehub.us/gong/tabular-foundation-models/model-atlas/",
+    "development_system": "https://wehub.us/gong/tabular-foundation-models/development-system/",
     "evidence_level": "local_unissued",
     "catalog": "catalog.json",
     "formal_receipt_count": 0,
     "accepted_model_claims": 0,
-    "next_gate": "Define a bounded comparison and its resource budget; assess restoration, transfer, and scaling within separately specified protocols."
+    "next_gate": "Test whether the reduction in false positives survives missing baseline observations while preserving the size of real response differences.",
+    "latest_update": "https://research.wehub.us/tabu-lab/#current",
+    "speed_milestone": {
+      "work_date": "2026-10-29",
+      "regression_speedup": 3.34,
+      "classification_speedup": 2.3,
+      "scope": "Two matched GB10 tasks; structural shrink plus execution optimizations; not a capability-retention claim"
+    },
+    "december_notes": {
+      "en": "https://research.wehub.us/tabu-lab/blog/",
+      "zh": "https://research.wehub.us/tabu-lab/zh/blog/",
+      "summary": "https://research.wehub.us/tabu-lab/december-2026.json",
+      "scope": "Local diagnostics on repeatedly inspected panels and synthetic tests. No official benchmark scores. Hashes identify archived inputs, not a reproduction bundle."
+    }
   },
   "protocol": [
     "preregister_hypothesis_baselines_budget_and_gate",
@@ -29,14 +48,16 @@
     "declare_pass_kill_or_revise"
   ],
   "claim_boundaries": [
-    "The public website is not model evidence.",
+    "The October 2026 entries are retrospective summaries of dated experiments, not retrospective claims of preregistration.",
+    "Public summary data and figures do not constitute a complete reproduction bundle or a model-weight release.",
+    "Website publication does not create an accepted capability claim.",
     "A local or public run is not a benchmark claim without a matching receipt.",
     "A TabU-lab experiment does not by itself validate the broader TabU research program.",
     "Failures remain publishable when their protocol and provenance are complete."
   ],
   "participation": {
     "propose_experiment": "https://github.com/1587causalai/TabU-lab/issues/new",
-    "experiment_ledger": "https://github.com/1587causalai/TabU-lab/tree/main/experiments",
+    "experiment_ledger": "https://research.wehub.us/tabu-lab/experiments/",
     "reports": "https://github.com/1587causalai/TabU-lab/tree/main/docs/reports",
     "collaboration": "https://github.com/1587causalai/TabU-lab/issues/new"
   },
