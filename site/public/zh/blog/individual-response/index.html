@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>起点不同，反应就不同吗？ · TabU-lab</title>
+  <meta name="description" content="两个人的成绩相差十分。多练一小时，两人都能提高两分。模型能把原来的差距和练习带来的变化分开吗？">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/zh/blog/individual-response/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/individual-response/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/individual-response/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/individual-response/">
+  <link rel="icon" href="../../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="起点不同，反应就不同吗？ · TabU-lab">
+  <meta property="og:description" content="两个人的成绩相差十分。多练一小时，两人都能提高两分。模型能把原来的差距和练习带来的变化分开吗？">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/zh/blog/individual-response/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "起点不同，反应就不同吗？", "description": "两个人的成绩相差十分。多练一小时，两人都能提高两分。模型能把原来的差距和练习带来的变化分开吗？", "url": "https://research.wehub.us/tabu-lab/zh/blog/individual-response/", "inLanguage": "zh-CN"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../../journal.css?v=20261220c">
+  <script defer src="../../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-zh-CN-individual-response-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="../../"><img src="../../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">表格基础模型研究手记</span>
+    <div class="nav"><a href="../../#current">近期研究</a><a href="../../#training">训练曲线</a><a href="../../blog/">研究手记</a><a href="../../#research-timeline">档案</a></div>
+    <a class="language" href="../../../blog/individual-response/" hreflang="en" lang="en">EN</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← 研究手记</a>
+        <p class="kicker">个体响应 <span>·</span> 2026-12-16</p><h1>起点不同，反应就不同吗？</h1><p class="lead">两个人的成绩相差十分。多练一小时，两人都能提高两分。模型能把原来的差距和练习带来的变化分开吗？</p>
+<h2>把两条平行线交给模型</h2>
+<p>上面的分数是个例子。实验里，我们用直线生成两个人的记录。两条线的高度不同，斜率相同。让两人从同一个条件值出发，走同样一步，比较各自预测值的变化。即使两人的预测值相差很大，变化量之差也应该为零。</p>
+<p>我们固定 TabU V15a 第 128 步的权重，把能说明斜率的历史记录交换一次，保留各自的身份、基线证据和待预测的条件。只要交换前或交换后，两人的预测变化量之差的绝对值超过步长绝对值的 20%，就记一次误报。每组 32 个这样的合成场景，每个场景最多记一次。</p><figure class="dots" data-switch><div class="fighead"><h3>误报的场景数</h3><div class="choices" role="group" aria-label="选择样本" hidden><button type="button" aria-pressed="true">首批</button><button type="button" aria-pressed="false">复测</button></div></div><div data-view><span class="fallback">首批</span><div class="sample"><div>原始预测<b>20<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sample"><div>扣除个人基线后<b>5<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="transition">消除 16 次误报，新增 1 次，另有 4 次仍然误报。</p></div><div data-view><span class="fallback">复测</span><div class="sample"><div>原始预测<b>19<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="sample"><div>扣除个人基线后<b>4<small> / 32</small></b></div><div class="matrix" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="transition">消除 17 次误报，新增 2 次，另有 2 次仍然误报。</p></div><figcaption>每个点代表一个合成场景。橙色表示误报，上下位置对应。</figcaption></figure>
+<h2>先扣掉每个人的起点</h2>
+<p>每个人在起点都有两条已知记录，另一个条件分别取 −1 和 +1。在这个构造里，两次观测的均值恰好给出个人基线。我们先从已知结果中减去它，用剩下的偏差拟合最后一步预测，再把基线加回去。两个预测值作差时，加回的常数会抵消。真正改变预测的是重新拟合这一步，其中也包括重新标准化。</p>
+<p>第一批里，原有的 20 次误报消除了 16 次，又出现 1 次新误报。我们固定做法，用同一个生成器换一个随机种子，再试一批。误报从 19 次降到 4 次，其中有 2 次是新出现的。</p>
+<h2>如果两人真的往相反方向变化呢？</h2>
+<p>另两组各 32 个场景中，两个人的斜率一正一负。交换历史前后，两种方法都在每组 32 题中全部判对响应排序和交换方向。可在第二批，真实的变化量之差平均绝对值是 2.398，扣除基线后模型只给出 0.954。</p><div class="scroll"><table><caption>反向斜率题的响应差平均绝对误差，越低越好</caption><thead><tr><th scope="col">样本</th><th scope="col">原始预测</th><th scope="col">扣除基线后</th></tr></thead><tbody><tr><th scope="row">首批</th><td>1.44439</td><td>1.43320</td></tr><tr><th scope="row">复测</th><td>1.44123</td><td>1.44459</td></tr></tbody></table></div>
+<p>我们事先要求误报减少，同时真实差异的幅度误差不能增加。第二批里，后一个条件没有通过。增幅很小，还不足以判断平均而言是否会变差。我们暂时保留这项改动，下一步要看缺少成对基线记录时还能保留多少收益。</p>
+<h2>12 月 16 日补记 · 两人在哪里留下过记录？</h2>
+<p>我们重新分析了第一批保存的预测，把步长缩到原来的 1/32，单独看原始读出。两个人过去在相同条件点留下记录时，16 个场景里误报 1 次。条件点错开时，16 个场景里误报 13 次。两组场景还可能有其他不同，接下来值得固定同一对人，只改变取样位置。这些无噪声的合成实验还不能告诉我们模型在真实人群中的表现。</p><aside><strong>实验范围</strong><p>冻结 V15a 第 128 步。无噪声合成数据，两批均由相同机制生成，随机种子分别为 20261208 和 20261209。</p>
+        <a href="../../../december-2026.json">查看汇总数据与原始记录校验值 ↓</a></aside>
+        <nav class="next">接着读<a class="action" href="../../blog/training-curves/">再训 4,096 步，还能提高多少？ <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">欢迎复现实验、提供算力或提出新问题。</span>
+  <a id="protocol" href="https://research.wehub.us/tabu-lab/zh/support/">支持研究 ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../../agent.json">项目数据</a> · 龚鹤扬 · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

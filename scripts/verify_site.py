@@ -12,13 +12,13 @@ PUBLIC = ROOT / "site" / "public"
 PUBLIC_PREFIX = "/tabu-lab/"
 PAGES = {
     "index.html": {
-        "version": 'data-site-version="tabu-lab-site-v20261024-retrospective"',
+        "version": 'data-site-version="tabu-lab-site-v20261220"',
         "lang": '<html lang="en">',
         "canonical": 'href="https://research.wehub.us/tabu-lab/"',
         "switch": 'href="zh/"',
     },
     "zh/index.html": {
-        "version": 'data-page-revision="tabu-lab-zh-home-v20261126.2"',
+        "version": 'data-page-revision="tabu-lab-zh-CN-home-v20261220"',
         "lang": '<html lang="zh-CN">',
         "canonical": 'href="https://research.wehub.us/tabu-lab/zh/"',
         "switch": 'href="../"',
@@ -36,6 +36,11 @@ PAGES = {
 }
 REQUIRED = {
     *PAGES,
+    "journal.css",
+    "journal.js",
+    "december-2026.json",
+    "blog/index.html",
+    "zh/blog/index.html",
     "styles.css",
     "app.js",
     "agent.json",

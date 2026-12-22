@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why can a model predict before training? · TabU-lab</title>
+  <meta name="description" content="Between V11.3 and V23 we turned a familiar question around. Once we know the final score, what score did we start from?">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/blog/before-training/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/before-training/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/before-training/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/before-training/">
+  <link rel="icon" href="../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Why can a model predict before training? · TabU-lab">
+  <meta property="og:description" content="Between V11.3 and V23 we turned a familiar question around. Once we know the final score, what score did we start from?">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/blog/before-training/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Why can a model predict before training?", "description": "Between V11.3 and V23 we turned a familiar question around. Once we know the final score, what score did we start from?", "url": "https://research.wehub.us/tabu-lab/blog/before-training/", "inLanguage": "en"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../journal.css?v=20261220c">
+  <script defer src="../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-en-before-training-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="../../"><img src="../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">Tabular foundation model notebook</span>
+    <div class="nav"><a href="../../#current">Latest</a><a href="../../#training">Curves</a><a href="../../blog/">Research notes</a><a href="../../#research-timeline">Archive</a></div>
+    <a class="language" href="../../zh/blog/before-training/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="Toggle theme"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← Research notes</a>
+        <p class="kicker">V11.3 → V23 <span>·</span> 2026-12-11</p><h1>Why can a model predict before training?</h1><p class="lead">Between V11.3 and V23 we turned a familiar question around. Once we know the final score, what score did we start from?</p>
+<h2>First, hold the weights fixed</h2>
+<p>In November we compared one V11.3 checkpoint with XGBoost on 46 development tables. It won 15 tables with a single prediction, 22 with an eight-member ensemble and 24 after adjusting classification temperature on the same ensemble outputs. The inference procedure alone changed the count. Those wins apply only to that comparison.</p>
+<p>In December, V23 gave us a way to look from the other end. Given labeled examples, it can use raw features to find similar rows and choose a predictor by leaving out one labeled row at a time. Even before the first weight update, it has information from the current table.</p><div class="scroll"><table><caption>V23 mean R² with leave-one-out selection on labeled rows</caption><thead><tr><th scope="col">Step and weights</th><th scope="col">Dev48</th><th scope="col">Blind20</th></tr></thead><tbody><tr><th scope="row">0 · Initial</th><td>0.6933</td><td>0.7218</td></tr><tr><th scope="row">128 · EMA</th><td>0.7020</td><td>0.7331</td></tr><tr><th scope="row">256 · EMA</th><td>0.6982</td><td>0.7365</td></tr><tr><th scope="row">384 · EMA</th><td>0.6997</td><td>0.7362</td></tr></tbody></table></div>
+<h2>What did training add?</h2>
+<p>On the eight regression tables in Blind20, the initialized system averaged 0.7218 in R². The exponential moving average of the weights at step 384 scored 0.7362, a difference of 0.0144. On Dev48 the highest score shown came at step 128. We have inspected both panels repeatedly. Picking the best step for each would give an unreliable estimate on fresh tables.</p>
+<p>The starting score belongs to the whole initialized system. To isolate what pretraining taught it, we would keep the labeled rows, test rows and final prediction rule identical, then compare raw features, randomly initialized representations and trained representations. That comparison could separate information in the current table from experience carried over from other tables.</p><p><a class="action" href="https://research.wehub.us/tabu-lab/zh/blog/v113-presence-aux-query-ablation/#checkpoint-inference">See the V11.3 comparison · 中文 <span aria-hidden="true">→</span></a></p><aside><strong>Scope</strong><p>Mean R² gives each table equal weight. Higher is better. Dev48, Blind20 and Blind30-v2 have 12, 8 and 11 regression tables respectively. All three local panels have been inspected repeatedly. These results establish neither fresh holdout performance nor a TabArena rank.</p>
+        <a href="../../december-2026.json">Summary data and source hashes ↓</a></aside>
+        <nav class="next">Read next<a class="action" href="../../blog/individual-response/">Different starting points, different responses? <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">We welcome replications, computing support and new questions.</span>
+  <a id="protocol" href="https://github.com/1587causalai/TabU-lab/issues/new">Get involved ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../agent.json">Project data</a> · Heyang Gong · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

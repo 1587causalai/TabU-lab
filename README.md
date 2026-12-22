@@ -29,6 +29,15 @@ how those representations support prediction and causal reasoning.
   and `tabu-lab evaluate numeric` compute support-median floored-MAD `R²`,
   `S_log`, and optional `S_asinh` with explicit degenerate-target status codes.
   [Numeric metrics guide](docs/tutorials/numeric-predictive-metrics.md)
+- **December 2026 training & diagnostic reports (through 2026-12-22).**
+  Verified local experiments covering 4k→16k scaling (`TabSil FULL`,
+  `Kumo Small`, `Lattice FULL`), `Tab-Loop 4×3` depth sharing, categorical mask
+  audits, the controlled `Prior 4-Arm` Seed-1 adjudication, `V23` 6-arm
+  representation dissection and plateau checks, and 15-model three-axis
+  synthetic diagnostics.
+  [December 2026 report](docs/reports/december-2026-training-and-diagnostics-2026-12-22.md) ·
+  [Structured JSON](docs/reports/december-2026-results.json) ·
+  [Bilingual journal (`site/public/blog/`)](site/public/blog/index.html)
 - **Earlier completion & restoration baselines.** V8.2 masked-cell completion,
   V7 table restoration, and the V10.4 `Kumo Small + CellRidge-1024` checkpoint
   remain available for historical comparison.

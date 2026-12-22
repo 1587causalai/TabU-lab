@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Should classification and regression share a model? · TabU-lab</title>
+  <meta name="description" content="One set of weights can predict a price and assign a class. To learn the second task the model saw half as many regression tables. How should we count that cost?">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/blog/shared-budget/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/shared-budget/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/shared-budget/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/shared-budget/">
+  <link rel="icon" href="../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Should classification and regression share a model? · TabU-lab">
+  <meta property="og:description" content="One set of weights can predict a price and assign a class. To learn the second task the model saw half as many regression tables. How should we count that cost?">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/blog/shared-budget/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Should classification and regression share a model?", "description": "One set of weights can predict a price and assign a class. To learn the second task the model saw half as many regression tables. How should we count that cost?", "url": "https://research.wehub.us/tabu-lab/blog/shared-budget/", "inLanguage": "en"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../journal.css?v=20261220c">
+  <script defer src="../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-en-shared-budget-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="../../"><img src="../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">Tabular foundation model notebook</span>
+    <div class="nav"><a href="../../#current">Latest</a><a href="../../#training">Curves</a><a href="../../blog/">Research notes</a><a href="../../#research-timeline">Archive</a></div>
+    <a class="language" href="../../zh/blog/shared-budget/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="Toggle theme"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← Research notes</a>
+        <p class="kicker">Joint training <span>·</span> 2026-12-14</p><h1>Should classification and regression share a model?</h1><p class="lead">One set of weights can predict a price and assign a class. To learn the second task the model saw half as many regression tables. How should we count that cost?</p>
+<h2>The same total, different practice</h2>
+<p>We gave both TabSil FULL runs 4,096 updates. One saw 131,072 regression tables. The other alternated between classification and regression on successive steps, seeing 65,536 tables of each kind. The joint model reached a mean AUC of 0.8016 on the 29 binary classification tables in Dev48. The same weights also handled regression.</p><div class="scroll"><table><caption>Mean regression R² at step 4,096</caption><thead><tr><th scope="col">Panel</th><th scope="col">Regression only</th><th scope="col">Alternating</th></tr></thead><tbody><tr><th scope="row">Dev48</th><td>0.7110</td><td>0.7055</td></tr><tr><th scope="row">Blind20</th><td>0.7647</td><td>0.7493</td></tr><tr><th scope="row">Blind30-v2</th><td>0.7480</td><td>0.7388</td></tr></tbody></table></div>
+<p>Mean regression scores fell on all three panels. Task interference is one explanation. Less practice on regression is another. A useful control would train on the same 65,536 regression tables alone. That would match exposure to regression at the cost of different total step counts.</p>
+<h2>What happens when layers are reused?</h2>
+<p>A separate experiment reused parameters across depth. Classification and regression still had separate training runs. The Tab-Loop 4×3 regressor used about 11.40M parameters against 28.54M for the unshared TabICLv2 model. At 4,096 steps the version with roughly 60% fewer parameters had higher mean regression scores on all three panels.</p><div class="scroll"><table><caption>Mean regression R² at step 4,096</caption><thead><tr><th scope="col">Panel</th><th scope="col">TabICLv2</th><th scope="col">Tab-Loop 4×3</th></tr></thead><tbody><tr><th scope="row">Dev48</th><td>0.6917</td><td>0.6955</td></tr><tr><th scope="row">Blind20</th><td>0.7253</td><td>0.7555</td></tr><tr><th scope="row">Blind30-v2</th><td>0.6957</td><td>0.7139</td></tr></tbody></table></div>
+<p>For binary classification, however, mean AUC fell from 0.8018 to 0.7915 on Dev48 and rose from 0.9031 to 0.9073 on Blind20. The weights take less space, but applying them repeatedly still costs time. A latency claim would require timings on the same device.</p><aside><strong>Scope</strong><p>Mean R² gives each table equal weight. Higher is better. Dev48, Blind20 and Blind30-v2 have 12, 8 and 11 regression tables respectively. All three local panels have been inspected repeatedly. These results establish neither fresh holdout performance nor a TabArena rank. Up to 512 labeled rows per table, one model member, CPU FP32.</p>
+        <a href="../../december-2026.json">Summary data and source hashes ↓</a></aside>
+        <nav class="next">Read next<a class="action" href="../../blog/categorical-columns/">Before changing the training data, check how a column is read <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">We welcome replications, computing support and new questions.</span>
+  <a id="protocol" href="https://github.com/1587causalai/TabU-lab/issues/new">Get involved ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../agent.json">Project data</a> · Heyang Gong · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分类和回归，该共用一个模型吗？ · TabU-lab</title>
+  <meta name="description" content="同一份权重既能预测房价，也能判断类别。为了学会第二种任务，模型少看了一半回归表。这笔账该怎么算？">
+  <link rel="canonical" href="https://research.wehub.us/tabu-lab/zh/blog/shared-budget/">
+  <link rel="alternate" hreflang="zh-CN" href="https://research.wehub.us/tabu-lab/zh/blog/shared-budget/">
+  <link rel="alternate" hreflang="en" href="https://research.wehub.us/tabu-lab/blog/shared-budget/">
+  <link rel="alternate" hreflang="x-default" href="https://research.wehub.us/tabu-lab/blog/shared-budget/">
+  <link rel="icon" href="../../../assets/tabu-mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="分类和回归，该共用一个模型吗？ · TabU-lab">
+  <meta property="og:description" content="同一份权重既能预测房价，也能判断类别。为了学会第二种任务，模型少看了一半回归表。这笔账该怎么算？">
+  <meta property="og:url" content="https://research.wehub.us/tabu-lab/zh/blog/shared-budget/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://research.wehub.us/tabu-lab/assets/tabu-mark.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "分类和回归，该共用一个模型吗？", "description": "同一份权重既能预测房价，也能判断类别。为了学会第二种任务，模型少看了一半回归表。这笔账该怎么算？", "url": "https://research.wehub.us/tabu-lab/zh/blog/shared-budget/", "inLanguage": "zh-CN"}</script>
+  <link rel="stylesheet" href="/assets/shxy/shxy-backdrop.css?v=7a610caa">
+  <script src="/assets/shxy/shxy-backdrop.js?v=aaee31e9" data-mode="dual" data-default="dark" data-switcher="false" data-signature="off" data-video="off"></script>
+  <link rel="stylesheet" href="../../../journal.css?v=20261220c">
+  <script defer src="../../../journal.js?v=20261220"></script>
+</head>
+<body data-site-version="tabu-lab-site-v20261220" data-page-revision="tabu-lab-zh-CN-shared-budget-v20261220" data-shxy-no-sheet data-shxy-layout="editorial" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="../../"><img src="../../../assets/tabu-mark.svg" alt="" width="36" height="36">TabU-lab</a>
+    <span class="subtitle">表格基础模型研究手记</span>
+    <div class="nav"><a href="../../#current">近期研究</a><a href="../../#training">训练曲线</a><a href="../../blog/">研究手记</a><a href="../../#research-timeline">档案</a></div>
+    <a class="language" href="../../../blog/shared-budget/" hreflang="en" lang="en">EN</a>
+    <button class="theme" type="button" data-shxy-toggle aria-label="切换主题"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+  </nav></header>
+  <main id="main" class="wrap"><article class="paper reading"><a class="back" href="../../blog/">← 研究手记</a>
+        <p class="kicker">联合训练 <span>·</span> 2026-12-14</p><h1>分类和回归，该共用一个模型吗？</h1><p class="lead">同一份权重既能预测房价，也能判断类别。为了学会第二种任务，模型少看了一半回归表。这笔账该怎么算？</p>
+<h2>同样的总数，不同的练习量</h2>
+<p>我们给两组 TabSil FULL 各 4,096 步。纯回归组练习了 131,072 张回归表。联合组逐步交替做分类和回归，各练习了 65,536 张。联合组在 Dev48 的 29 张二分类表上取得平均 AUC 0.8016，同一份权重也能做回归。</p><div class="scroll"><table><caption>第 4,096 步的回归平均 R²</caption><thead><tr><th scope="col">面板</th><th scope="col">只做回归</th><th scope="col">交替训练</th></tr></thead><tbody><tr><th scope="row">Dev48</th><td>0.7110</td><td>0.7055</td></tr><tr><th scope="row">Blind20</th><td>0.7647</td><td>0.7493</td></tr><tr><th scope="row">Blind30-v2</th><td>0.7480</td><td>0.7388</td></tr></tbody></table></div>
+<p>三个面板的回归均值都下降了。可能是任务之间互相干扰，也可能只是联合组少练了一半回归。要分清两者，可以再看一个只练 65,536 张表的纯回归组，并让两组看到同样的回归样本。这会回答另一个问题，代价是两组训练的总步数不同。</p>
+<h2>同一层用三次，会怎样？</h2>
+<p>另一项实验让网络的不同深度共用参数。分类和回归仍然分开训练。Tab-Loop 4×3 的回归模型用约 1,140 万参数，未共享的 TabICLv2 用约 2,854 万。两组各跑 4,096 步，参数少约六成的版本在三个面板上回归均值都更高。</p><div class="scroll"><table><caption>第 4,096 步的回归平均 R²</caption><thead><tr><th scope="col">面板</th><th scope="col">TabICLv2</th><th scope="col">Tab-Loop 4×3</th></tr></thead><tbody><tr><th scope="row">Dev48</th><td>0.6917</td><td>0.6955</td></tr><tr><th scope="row">Blind20</th><td>0.7253</td><td>0.7555</td></tr><tr><th scope="row">Blind30-v2</th><td>0.6957</td><td>0.7139</td></tr></tbody></table></div>
+<p>但在二分类上，Dev48 的平均 AUC 从 0.8018 降到 0.7915，Blind20 却从 0.9031 升到 0.9073。模型文件可以更小，同一层反复计算仍然要花时间。真正关心推理速度的读者，还需要同设备上的计时对照。</p><aside><strong>实验范围</strong><p>按表计算 R² 再取均值，越高越好。Dev48、Blind20、Blind30-v2 的回归子集分别有 12、8、11 张表。三个本地面板都已反复查看，不能用来宣称新盲测表现或 TabArena 排名。 每张表最多 512 行参照，单成员，CPU FP32。</p>
+        <a href="../../../december-2026.json">查看汇总数据与原始记录校验值 ↓</a></aside>
+        <nav class="next">接着读<a class="action" href="../../blog/categorical-columns/">换合成数据之前，先查一列是怎么读的 <span aria-hidden="true">→</span></a></nav></article></main>
+  <footer id="support" class="wrap"><div id="join"><span id="lanes">欢迎复现实验、提供算力或提出新问题。</span>
+  <a id="protocol" href="https://research.wehub.us/tabu-lab/zh/support/">支持研究 ↗</a></div>
+  <div><a href="https://github.com/1587causalai/TabU-lab">GitHub</a> · <a href="../../../agent.json">项目数据</a> · 龚鹤扬 · <a href="https://research.wehub.us/">WeHub Research</a></div></footer>
+</body>
+</html>
